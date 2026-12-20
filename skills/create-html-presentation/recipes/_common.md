@@ -31,10 +31,10 @@ Use the preset the user names or describes (for example "formal" or "like a maga
 
 Don't hand over a first draft. The checker is written for the recipes that tell you to run it. After saving the deck:
 
-1. Run `node <this skill's folder>/scripts/check.mjs deck.html`. It renders every slide in headless Chrome at 1280px and 390px wide, lists problems slide by slide, and saves a screenshot of each slide in `_check/` next to the deck.
+1. Run `node <this skill's folder>/scripts/check.mjs deck.html`. It checks a static copy in headless Chrome at 1280px and 390px, with scripts and external resources blocked. Each run prints the path to a new `_check-*` folder next to the deck with one screenshot per slide.
 2. Open every screenshot and look at it as the executive would, with whatever lets you see an image (for example your file reader or an image-viewing tool); reading the HTML again is not looking. Besides what the script lists, look for labels touching or overlapping marks, awkward wraps, uneven spacing, a slide that looks thin, and any line that reads like a note to yourself.
 3. Fix the deck and run the check again. Repeat until the script reports no problems and every slide looks finished, for at most 3 rounds. Leave a remaining word-count or sparse warning only if you looked at that slide and it reads well.
-4. Delete `_check/` when you are done. If the script prints NO BROWSER because a sandbox stopped Chrome from starting, ask to run the same command outside the sandbox. If it still can't render, or you can't run commands, check the HTML against the list below and tell the user the slides were not visually checked.
+4. Leave existing files and folders alone. Keep the screenshots for review and tell the user where to find the latest set. If the script prints NO BROWSER because a sandbox stopped Chrome from starting, ask to run the same command outside the sandbox. If it still can't render, or you can't run commands, check the HTML against the list below and tell the user the slides were not visually checked.
 
 ## Rules
 

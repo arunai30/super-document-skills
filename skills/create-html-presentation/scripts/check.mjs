@@ -1,23 +1,26 @@
 #!/usr/bin/env node
 // Renders a slide deck in headless Chrome and lists layout and wording problems, slide by slide.
 // Usage: node check.mjs deck.html
-// Saves a 1280px screenshot of every slide to _check/slide-NN.png next to the deck; look at each one.
+// Saves a 1280px screenshot of every slide in a fresh _check-* folder next to the deck.
 // Needs Node 22+ and Google Chrome or Chromium (set CHROME_PATH if it isn't found). No npm packages.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 
 const file = process.argv[2];
-if (!file || !existsSync(file)) {
+if (!file || !existsSync(file) || !statSync(file).isFile()) {
   console.error("Usage: node check.mjs deck.html");
   process.exit(2);
 }
 
 function findChrome() {
+  // Honor an explicit choice even when the path is invalid.
+  if (process.env.CHROME_PATH) {
+    const requested = resolve(process.env.CHROME_PATH);
+    return statSync(requested, { throwIfNoEntry: false })?.isFile() ? requested : undefined;
+  }
   const candidates = [
-    process.env.CHROME_PATH,
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
@@ -45,58 +48,137 @@ function findChrome() {
 
 const chromePath = findChrome();
 if (!chromePath) {
-  console.log("NO BROWSER: Chrome or Chromium was not found, so the deck was not rendered. Check it by reading the HTML against the checklist, and tell the user the visual check was not done.");
+  const reason = process.env.CHROME_PATH ? "CHROME_PATH does not point to a browser file" : "Chrome or Chromium was not found";
+  console.log(`NO BROWSER: ${reason}. Review the HTML manually and tell the user the visual check was not done.`);
   process.exit(3);
 }
 
+const deck = readFileSync(file).toString("base64");
 const profile = mkdtempSync(join(tmpdir(), "deck-check-"));
 const chrome = spawn(chromePath, [
+  // Keep this disposable macOS profile independent of the login keychain.
+  // Chrome for Testing can otherwise stall before requesting the preview.
+  ...(process.platform === "darwin" ? ["--use-mock-keychain"] : []),
   "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run",
   "--no-default-browser-check", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
 
-const wsUrl = await new Promise((done, fail) => {
-  let buffer = "";
-  const timer = setTimeout(() => fail(new Error("Chrome did not start within 20 seconds")), 20000);
-  chrome.stderr.on("data", (chunk) => {
-    buffer += chunk;
-    const match = buffer.match(/DevTools listening on (ws:\/\/\S+)/);
-    if (match) { clearTimeout(timer); done(match[1]); }
-  });
-  chrome.on("exit", () => fail(new Error("Chrome exited before it was ready")));
-}).catch((error) => {
-  console.log(`NO BROWSER: ${error.message}, so the deck was not rendered. Check it by reading the HTML against the checklist, and tell the user the visual check was not done.`);
-  process.exit(3);
+// Never clean up a directory belonging to the input. This disposable Chrome
+// profile was allocated by this process, including on startup errors.
+process.on("exit", () => {
+  if (chrome.exitCode === null && chrome.signalCode === null) chrome.kill();
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch { /* temporary profile */ }
 });
 
-// Minimal Chrome DevTools Protocol client over the built-in WebSocket.
-const socket = new WebSocket(wsUrl);
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+let socket;
+let finishing = false;
+async function finish(code) {
+  if (finishing) return;
+  finishing = true;
+  socket?.close();
+  if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {
+    const exited = new Promise((done) => chrome.once("exit", done));
+    chrome.kill();
+    await Promise.race([exited, wait(2000)]);
+    if (chrome.exitCode === null && chrome.signalCode === null) {
+      chrome.kill("SIGKILL");
+      await Promise.race([exited, wait(1000)]);
+    }
+  }
+  process.exit(code);
+}
+
+function unavailable(error) {
+  if (finishing) return;
+  console.log(`NO BROWSER: ${error.message}. The visual check did not finish. Review the HTML manually and tell the user which slides were not checked.`);
+  void finish(3);
+}
+
+process.once("SIGTERM", () => void finish(143));
+process.once("SIGINT", () => void finish(130));
+chrome.once("error", unavailable);
+chrome.once("exit", () => unavailable(new Error("Chrome closed during the check")));
+
+const startup = setTimeout(() => unavailable(new Error("Chrome did not start within 20 seconds")), 20000);
+const wsUrl = await new Promise((done) => {
+  let buffer = "";
+  chrome.stderr.on("data", (chunk) => {
+    if (socket) return;
+    buffer += chunk;
+    const match = buffer.match(/DevTools listening on (ws:\/\/\S+)/);
+    if (match) done(match[1]);
+  });
+});
+
+// Bound the connection and each command separately. A large deck can take
+// longer overall, but a stalled navigation must never leave Chrome running.
+socket = new WebSocket(wsUrl);
+socket.addEventListener("error", () => unavailable(new Error("Lost the connection to Chrome")));
+socket.addEventListener("close", () => unavailable(new Error("Chrome disconnected")));
 await new Promise((done) => socket.addEventListener("open", done, { once: true }));
+clearTimeout(startup);
 let nextId = 0;
 const pending = new Map();
 socket.addEventListener("message", (event) => {
+  if (finishing) return;
   const message = JSON.parse(event.data);
-  if (message.id && pending.has(message.id)) {
-    const { done, fail } = pending.get(message.id);
-    pending.delete(message.id);
-    message.error ? fail(new Error(message.error.message)) : done(message.result);
-  }
+  const task = pending.get(message.id);
+  if (!task) return;
+  pending.delete(message.id);
+  clearTimeout(task.timer);
+  if (message.error) unavailable(new Error(message.error.message));
+  else task.done(message.result);
 });
-const send = (method, params = {}, sessionId) => new Promise((done, fail) => {
+const send = (method, params, sessionId) => new Promise((done) => {
+  if (finishing) return;
   const id = ++nextId;
-  pending.set(id, { done, fail });
+  const timer = setTimeout(() => unavailable(new Error(`Chrome timed out after 10 seconds during ${method}`)), 10000);
+  pending.set(id, { done, timer });
   socket.send(JSON.stringify({ id, method, params, sessionId }));
 });
 
 const { targetId } = await send("Target.createTarget", { url: "about:blank" });
 const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
 const page = (method, params) => send(method, params, sessionId);
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function open(width) {
+// Fulfill just the main document from memory. Chrome applies these restrictions
+// before parsing. The checker can still measure the layout via DevTools.
+async function loadStaticDeck() {
+  const url = "https://deck.invalid/preview";
+  const policy = [
+    "sandbox", "default-src 'none'", "script-src 'none'", "style-src 'unsafe-inline'",
+    "img-src data:", "font-src data:", "base-uri 'none'", "form-action 'none'",
+  ].join("; ");
+  let served = false;
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    if (message.sessionId !== sessionId || message.method !== "Fetch.requestPaused") return;
+    const { requestId, request, resourceType } = message.params;
+    if (served || request.url !== url || resourceType !== "Document") {
+      void page("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" }).catch(unavailable);
+      return;
+    }
+    served = true;
+    void page("Fetch.fulfillRequest", {
+      requestId, responseCode: 200,
+      responseHeaders: [
+        { name: "Content-Type", value: "text/html; charset=utf-8" },
+        { name: "Content-Security-Policy", value: policy },
+        { name: "X-DNS-Prefetch-Control", value: "off" },
+      ],
+      body: deck,
+    }).catch(unavailable);
+  });
+  await page("Fetch.enable");
+  const { errorText } = await page("Page.navigate", { url });
+  if (errorText || !served) throw new Error(errorText || "Static preview was unavailable");
+}
+
+async function inspectWidth(width) {
   await page("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
-  await page("Page.navigate", { url: pathToFileURL(resolve(file)).href });
   await wait(700);
+  return evaluate(inspect, { width });
 }
 async function evaluate(fn, arg) {
   const { result, exceptionDetails } = await page("Runtime.evaluate", {
@@ -294,16 +376,14 @@ function inspect({ width }) {
 }
 
 const problems = [];
-await open(1280);
-const desk = await evaluate(inspect, { width: 1280 });
+await loadStaticDeck().catch(unavailable);
+const desk = await inspectWidth(1280);
 if (!desk.slides) problems.push("no section.share-slide elements found");
 if (desk.scripts) problems.push(`the deck contains ${desk.scripts} script element(s); remove them`);
 for (const p of desk.problems) problems.push(`slide ${p.slide}: ${p.text}`);
 
 // Screenshots of every slide at 1280px.
-const shots = join(dirname(resolve(file)), "_check");
-rmSync(shots, { recursive: true, force: true });
-mkdirSync(shots, { recursive: true });
+const shots = mkdtempSync(join(dirname(resolve(file)), "_check-"));
 const boxes = await evaluate(() => [...document.querySelectorAll("section.share-slide")].map((s) => {
   const r = s.getBoundingClientRect();
   return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
@@ -312,23 +392,16 @@ const names = [];
 for (const [k, b] of boxes.entries()) {
   const { data } = await page("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { ...b, scale: 1 } });
   const name = `slide-${String(k + 1).padStart(2, "0")}.png`;
-  writeFileSync(join(shots, name), Buffer.from(data, "base64"));
+  writeFileSync(join(shots, name), Buffer.from(data, "base64"), { flag: "wx" });
   names.push(name);
 }
 
-await open(390);
-const phone = await evaluate(inspect, { width: 390 });
+const phone = await inspectWidth(390);
 if (phone.pageScroll) problems.push("phone (390px): the page scrolls sideways");
 for (const p of phone.problems) problems.push(`phone (390px), slide ${p.slide}: ${p.text}`);
-
-socket.close();
-const exited = new Promise((done) => chrome.once("exit", done));
-chrome.kill();
-await Promise.race([exited, wait(3000)]);
-try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch { /* temp folder; the OS clears it */ }
 
 const unique = [...new Set(problems)];
 console.log(`${desk.slides} slides checked at 1280px and 390px.`);
 console.log(unique.length ? `${unique.length} problem(s):\n- ${unique.join("\n- ")}` : "No problems found by the script.");
 console.log(`Screenshots: ${shots}/ (${names.join(", ")}). Open and look at every one: the script cannot judge everything.`);
-process.exit(unique.length ? 1 : 0);
+await finish(unique.length ? 1 : 0);

@@ -4,6 +4,8 @@
 
 ## Install
 
+**Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
+
 For Codex, run the [skills CLI](https://skills.sh/docs/cli) from your project:
 
 ```sh
@@ -42,6 +44,38 @@ If your agent can install skills from GitHub, you can ask it:
 > Install `create-visual-report` from
 > `https://github.com/arunai30/super-document-skills/tree/main/skills/create-visual-report`.
 > Review the skill before installing it, and ask before replacing an existing copy.
+
+## Verify a presentation skill
+
+Ask your agent which `create-html-presentation` folder it will use. Open a terminal in **that folder**, next to `SKILL.md`. Paste this whole command into Bash, Zsh or PowerShell with Node.js installed. It reads two files without running the deck checker.
+
+```sh
+node -e "
+const fs = require('node:fs')
+function hash(file) {
+  const stat = fs.lstatSync(file)
+  if (stat.isFile() && stat.size < 1000000) {
+    return require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+  }
+}
+let match = false
+try {
+  const checker = hash('scripts/check.mjs')
+  const instructions = hash('recipes/_common.md')
+  match = checker === 'ab7ae8355102afa937b878781931830d8d5261be2665c3a20b35a200f84feb46' && [
+    '217e996f191aaf8cd15b7954de18bfceb195ae42b954fd81d064e48c00024d23',
+    '65ddee284e38f966c2bf19746b313493d56e8baac0fee713bd19bce9b7d6dad5'
+  ].includes(instructions)
+} catch {}
+console.log(match ? 'Both files match' : 'Skip checker and cleanup')
+process.exitCode = match ? 0 : 1
+"
+```
+
+- **Both files match** means the checker and review instructions match the versions listed here. The GitHub and gallery instructions differ from the style bundle, so the command accepts either set. It checks only these two files. Use decks you trust.
+- **Any other result**, including an error or an uncertain folder, means you should skip the checker and cleanup. Keep existing files. Ask your agent to leave the deck unchecked and review the slides yourself. A mismatch can also mean a local edit or a newer release.
+
+If you want to update, keep a separate backup of any edits. Put the entire skill in a fresh folder, confirm which copy your agent will use and verify it again. Old prompts can still tell an agent to remove `_check`. Discard those cleanup steps even after updating.
 
 ## Use
 

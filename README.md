@@ -26,6 +26,8 @@ You can ask your agent for a different look each time. Explore [more deck styles
 
 ## Install
 
+**Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](docs/usage-and-validation.md#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
+
 To install the presentation skill, run the command for your agent from your project.
 
 For Claude Code
