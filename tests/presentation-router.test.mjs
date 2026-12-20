@@ -36,3 +36,161 @@ test("the bundled checker parses and has no install-time dependencies", async ()
   execFileSync(process.execPath, ["--check", path.join(folder, "scripts/check.mjs")]);
   for (const [, specifier] of (await read("scripts/check.mjs")).matchAll(/^import .* from "([^"]+)"/gm)) assert.match(specifier, /^node:/);
 });
+
+test("each static deck check preserves existing files and blocks deck code and network resources", { timeout: 60000 }, async (t) => {
+  const { execFile } = await import("node:child_process");
+  const { mkdir, mkdtemp, readdir, rm, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { createServer } = await import("node:http");
+  const { promisify } = await import("node:util");
+  const dir = await mkdtemp(path.join(tmpdir(), "deck-test-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const requests = [];
+  const server = createServer((req, res) => {
+    requests.push(req.url);
+    res.end();
+  });
+  await new Promise((resolve, reject) => server.on("error", reject).listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const deck = path.join(dir, "deck.html");
+  const previous = path.join(dir, "_check");
+  await mkdir(previous);
+  const existing = path.join(previous, "slide-01.png");
+  await writeFile(existing, "user file");
+  const starter = await read("assets/starter.html");
+  const fixture = starter.replace("</body>", `
+    <script>document.querySelector("main").remove()</script>
+    <img hidden src="http://127.0.0.1:${server.address().port}/fixture" onerror="document.querySelector('main').remove()">
+    <style>@media(max-width:400px){body{min-width:800px}}</style></body>`);
+  assert.notEqual(fixture, starter);
+  const run = async (html) => {
+    await writeFile(deck, html);
+    let result;
+    try {
+      result = await promisify(execFile)(process.execPath, [path.join(folder, "scripts/check.mjs"), deck], { timeout: 25000 });
+    } catch (error) {
+      if (error.code === 3 && !process.env.CI && !process.env.CHROME_PATH) {
+        t.skip("Chrome not available. Set CHROME_PATH to require the rendering test.");
+        return;
+      }
+      // The starter intentionally contains placeholder copy and can produce warnings.
+      if (error.code !== 1) throw error;
+      result = error;
+    }
+    const out = result.stdout;
+    assert.match(out, /6 slides checked at 1280px and 390px/);
+    assert.equal(await readFile(existing, "utf8"), "user file");
+    assert.equal(await readFile(deck, "utf8"), html);
+    const shots = out.match(/Screenshots: (.+)\/ \(slide-01\.png,/)[1];
+    assert.equal(path.dirname(shots), dir);
+    const files = await readdir(shots);
+    assert.equal(files.length, 6);
+    const first = await readFile(path.join(shots, "slide-01.png"));
+    assert.equal(first.readUInt32BE(16), 1280);
+    return { out, shots, first };
+  };
+  const before = await run(starter);
+  if (!before) return;
+  const after = await run(fixture);
+  assert.ok(after);
+  assert.match(after.out, /contains 1 script element/);
+  assert.match(after.out, /phone \(390px\): the page scrolls sideways/);
+  assert.deepEqual(requests, []);
+  assert.notEqual(before.shots, after.shots);
+  assert.deepEqual(await readFile(path.join(before.shots, "slide-01.png")), before.first);
+  assert.deepEqual(after.first, before.first);
+});
+
+test("a stalled preview exits with manual review advice and releases Chrome", { timeout: 40000 }, async (t) => {
+  const { execFile } = await import("node:child_process");
+  const { mkdir, mkdtemp, readdir, rm, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { promisify } = await import("node:util");
+  const dir = await mkdtemp(path.join(tmpdir(), "deck-stall-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const deck = path.join(dir, "deck.html");
+  const starter = await read("assets/starter.html");
+  await writeFile(deck, starter);
+  await mkdir(path.join(dir, "_check"));
+  const note = path.join(dir, "_check", "keep.txt");
+  await writeFile(note, "previous review");
+
+  // Hold one outgoing command in this child only. Exercise the real browser,
+  // deadline and cleanup without changing the checker or its environment API.
+  const hook = path.join(dir, "stall.mjs");
+  await writeFile(hook, `
+    import child from "node:child_process";
+    import { syncBuiltinESMExports } from "node:module";
+    import { writeFileSync } from "node:fs";
+    const spawn = child.spawn;
+    child.spawn = (...args) => {
+      const browser = spawn(...args);
+      writeFileSync("browser.pid", String(browser.pid));
+      writeFileSync("launch.json", JSON.stringify({ executable: args[0], flags: args[1] }));
+      return browser;
+    };
+    syncBuiltinESMExports();
+    globalThis.WebSocket = class extends WebSocket {
+      send(raw) {
+        if (JSON.parse(raw).method !== "Page.navigate") super.send(raw);
+      }
+    };
+  `);
+  let error;
+  try {
+    await promisify(execFile)(process.execPath, ["--import", hook, path.join(folder, "scripts/check.mjs"), deck], {
+      cwd: dir, env: { ...process.env, TMPDIR: dir, TEMP: dir, TMP: dir }, timeout: 36000,
+    });
+  } catch (e) {
+    error = e;
+  }
+  if (error?.code === 3 && !process.env.CI && !process.env.CHROME_PATH && /was not found/.test(error.stdout)) {
+    t.skip("Chrome not available");
+    return;
+  }
+  assert.equal(error?.code, 3);
+  assert.equal(error.killed, false);
+  const launch = JSON.parse(await readFile(path.join(dir, "launch.json"), "utf8"));
+  if (process.env.CHROME_PATH) assert.equal(launch.executable, path.resolve(process.env.CHROME_PATH));
+  assert.equal(launch.flags.includes("--use-mock-keychain"), process.platform === "darwin");
+  assert.ok(launch.flags.some(flag => flag.startsWith("--user-data-dir=")));
+  assert.match(error.stdout, /timed out after 10 seconds during Page\.navigate/);
+  assert.match(error.stdout, /Review the HTML manually/);
+  assert.doesNotMatch(error.stdout, /slides checked|Screenshots:/);
+  const pid = Number(await readFile(path.join(dir, "browser.pid"), "utf8"));
+  assert.ok(Number.isInteger(pid) && pid > 0);
+  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
+  assert.equal(await readFile(deck, "utf8"), starter);
+  assert.equal(await readFile(note, "utf8"), "previous review");
+  assert.deepEqual((await readdir(dir)).filter(name => /^(deck-check-|_check-)/.test(name)), []);
+});
+
+test("a missing explicit browser never falls back to an installed one", async (t) => {
+  const { execFile } = await import("node:child_process");
+  const { mkdtemp, readdir, rm, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { promisify } = await import("node:util");
+  const dir = await mkdtemp(path.join(tmpdir(), "deck-browser-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const deck = path.join(dir, "deck.html");
+  await writeFile(deck, await read("assets/starter.html"));
+  await assert.rejects(promisify(execFile)(process.execPath, [path.join(folder, "scripts/check.mjs"), deck], {
+    env: { ...process.env, CHROME_PATH: path.join(dir, "absent") }, timeout: 5000,
+  }), e => e.code === 3 && /NO BROWSER: CHROME_PATH/.test(e.stdout));
+  assert.deepEqual(await readdir(dir), ["deck.html"]);
+});
+
+test("the install guide identifies both shipped presentation files before a deck check", async () => {
+  const { createHash } = await import("node:crypto");
+  const manual = await readFile(new URL("../docs/usage-and-validation.md", import.meta.url), "utf8");
+  const section = manual.split("## Verify a presentation skill\n")[1].split("\n## ")[0];
+  for (const name of ["scripts/check.mjs", "recipes/_common.md"]) {
+    const digest = createHash("sha256").update(await readFile(path.join(folder, name))).digest("hex");
+    assert.ok(section.includes(name) && section.includes(digest), name);
+  }
+  for (const text of [manual, await readFile(new URL("../README.md", import.meta.url), "utf8")]) {
+    const intro = text.split("npx skills add")[0];
+    assert.match(intro, /#verify-a-presentation-skill/);
+    assert.match(intro, /Skip the checker and cleanup/);
+  }
+});
