@@ -8,7 +8,7 @@ Start from [the starter](../assets/starter.html) for structure and CSS: it holds
 
 Every slide has a fixed frame: the padding and the footer line with the slide number. Everything else on a slide goes in one `.stage`, which places it as one block a little above the middle of the space it has, so a slide with less on it still looks balanced. Add `stage-top` to a dense slide, such as a full table or a long list, that reads better starting at the top. Never stretch or space content out to fill the slide. Each recipe sets where the title sits; if the user asks for a different layout or gives a template, follow theirs.
 
-Inside the stage, compose the body the way its content needs; the starter's slides are examples, not a fixed set. Put a lead line beside the evidence (`.split`), lay out a sequence as `.steps`, set two columns (`.cols`), or write your own grid. Keep what makes the deck read as one: the frame, the type scale (h1, h2, `.lede`, body text, `.kicker`, `.note`, `.big`), one accent and left-aligned text.
+Inside the stage, compose the body the way its content needs; the starter's slides are examples, not a fixed set. Nest the grid inside `.stage` so its spacing stays intact, for example `<div class="stage"><div class="split">…</div></div>`. Put a lead line beside the evidence (`.split`), lay out a sequence as `.steps`, set two columns (`.cols`), or write your own grid. Keep what makes the deck read as one: the frame, the type scale (h1, h2, `.lede`, body text, `.kicker`, `.note`, `.big`), one accent and left-aligned text.
 
 
 ## When you start from a document or another deck

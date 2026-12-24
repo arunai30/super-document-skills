@@ -29,6 +29,10 @@ test("the decision-deck starter keeps the presentation contract and the frame-an
   assert.deepEqual(slides.map(([, n]) => Number(n)), slides.map((_, i) => i + 1));
   for (const [, , heading] of slides) assert.match(starter, new RegExp(`<h[12] id="${heading}">`));
   assert.equal(starter.match(/<div class="stage[ "]/g).length, slides.length);
+  // Stage spacing relies on flex children. Its spacers occupy cells in a grid.
+  assert.match(starter, /<div class="stage"><div class="split">/);
+  assert.doesNotMatch(starter, /class="[^"]*\bstage\s+(?:split|cols|steps)\b/);
+  assert.match(await read("recipes/_common.md"), /Nest the grid inside/);
   assert.doesNotMatch(starter, /<script|<iframe|<form|https?:\/\//i);
 });
 
@@ -184,6 +188,10 @@ test("the install guide identifies both shipped presentation files before a deck
   const { createHash } = await import("node:crypto");
   const manual = await readFile(new URL("../docs/usage-and-validation.md", import.meta.url), "utf8");
   const section = manual.split("## Verify a presentation skill\n")[1].split("\n## ")[0];
+  // Keep the reviewed style download and both earlier safe instruction sets verifiable.
+  assert.ok(section.includes("41996eb1cf13abae26b44f9acf31f7a0c7f2b3515cd6174c779bb3b1f420623e"));
+  assert.ok(section.includes("65ddee284e38f966c2bf19746b313493d56e8baac0fee713bd19bce9b7d6dad5"));
+  assert.ok(section.includes("217e996f191aaf8cd15b7954de18bfceb195ae42b954fd81d064e48c00024d23"));
   for (const name of ["scripts/check.mjs", "recipes/_common.md"]) {
     const digest = createHash("sha256").update(await readFile(path.join(folder, name))).digest("hex");
     assert.ok(section.includes(name) && section.includes(digest), name);
