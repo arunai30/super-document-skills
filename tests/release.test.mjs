@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const names = ["create-html-presentation", "create-visual-explainer", "create-visual-report", "create-workflow-diagram"];
 const allNames = [...names, "create-project-management-artifact", "create-client-decision-brief"];
 const allowedFiles = [
-  ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md",
+  ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md", "docs/codex.md",
   ".github/workflows/validate.yml", ".gitignore", "LICENSE", "README.md",
   "docs/usage-and-validation.md", "examples/try-it.md",
   "examples/previews/README.md", "examples/previews/client-decision-brief.png",
@@ -203,4 +203,24 @@ test("the Claude Code catalog offers only the repository skills and tracks Git r
   assert.ok(guide.includes(`claude plugin install ${plugin.name} --marketplace arunai30/super-document-skills --scope local`));
   assert.ok(guide.includes(`/${plugin.name}:create-html-presentation`));
   assert.ok(guide.includes(`claude plugin uninstall ${plugin.name}@${catalog.name} --scope local`));
+});
+
+test("Codex instructions use the shared catalog and distinguish plugin scope from project installs", async () => {
+  const read = file => readFile(path.join(root, file), "utf8");
+  const catalog = JSON.parse(await read(".claude-plugin/marketplace.json"));
+  const plugin = catalog.plugins[0].name;
+  const id = plugin + "@" + catalog.name;
+  const guide = await read("docs/codex.md");
+  const blocks = [...guide.matchAll(/```sh\n([\s\S]*?)\n```/g)].map(match => match[1].split("\n"));
+  assert.deepEqual(blocks, [
+    ["codex plugin marketplace add arunai30/super-document-skills",
+      "codex plugin add " + id, "codex plugin list --marketplace " + catalog.name],
+    ["codex plugin remove " + id, "codex plugin marketplace remove " + catalog.name],
+  ]);
+  assert.ok(guide.includes(plugin + ":create-html-presentation"));
+  assert.match(guide, /across projects/);
+  assert.ok((await read("README.md")).includes("](docs/codex.md)"));
+  const usage = await read("docs/usage-and-validation.md");
+  assert.ok(usage.includes("](codex.md)"));
+  assert.ok(usage.includes("--agent codex --skill '*' --copy"));
 });
