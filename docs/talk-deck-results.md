@@ -1,5 +1,7 @@
 # Talk, lesson and keynote decks: how it was tested
 
+We reviewed these decks in October 2026.
+
 The general recipe in [create-html-presentation](../skills/create-html-presentation/SKILL.md)
 covers talks, lessons, keynotes, and versions of an existing deck for another audience. The guidance
 draws on research about how people learn from slides. The results below cover Claude and Codex with and
@@ -7,7 +9,7 @@ without the skill, including held-out briefs.
 
 ## What it solves
 
-What Claude and Codex got wrong on their own, in 36 talk, lesson and recut decks, and what the recipe does instead:
+What Claude and Codex got wrong without this skill, in 36 talk, lesson and recut decks, and what the recipe does instead:
 
 - **Facts the speaker never gave.** A science lesson got "27.3 days", "0–3 eclipses a year", a 5° tilt and a
   "blood moon"; none were in the teacher's notes. True or not, the speaker has to stand behind every line. The
@@ -36,7 +38,7 @@ layout").
 
 ## The test
 
-- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice on its own and twice with the skill.
+- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice without our presentation skill and twice with it. Codex could also use built-in guidance. See [how the comparison was counted](decision-deck-results.md#how-to-check-the-counts).
 - **Requests:** nine asks written like real ones, with notes:
   - a 20-minute session teaching nursing students IV drip rates, where they "always get the time conversion wrong"
   - a punchy 10-minute all-hands talk to stop deploying on Fridays
@@ -54,7 +56,9 @@ layout").
 
 ## Results: talks and lessons (24 decks each way)
 
-| What the reviewer found | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+The table includes a ten-slide talk saved before Claude reached its session limit. It received a complete review. Seven pairs needed a second review attempt because the first returned no score. Each appears once.
+
+| What the reviewer found | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | States something that isn't in the notes | 8 | 0 | 8 | 0 |
 | Working notes left on a slide | 7 | 1 | 6 | 1 |
@@ -64,19 +68,21 @@ layout").
 | Looks plain or sparse | 2 | 0 | 0 | 2 |
 | Looks better of the pair | 3 of 12 | 9 of 12 | 8 of 12 | 4 of 12 |
 
-On the three held-out talks, the reviewer picked the deck made with the skill 5 of 6 times for both agents.
+The model favored one anonymous label across the study. [Check the limits of these preferences](decision-deck-results.md#how-the-reviewer-chose-between-drafts).
+
+Asked which draft it would send (`would_send_pick`), the reviewer chose the one made with the skill in 5 of 6 held-out talk pairs for each agent. For Codex, it preferred the look of the draft made with the skill in 1 of 6 pairs and would send all six of those drafts unchanged.
 
 A separate checker read every held-out talk's text against a fixed list of what the audience needs (the skill
 never sees it):
 
-| Held-out talks | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| Held-out talks | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | What the audience needs, covered | 52 of 60 | 60 of 60 | 58 of 60 | 59 of 60 |
 | Facts not in the notes, presented as real | 39 | 0 | 9 | 1 |
 
 ## Results: the same deck for another audience (12 decks each way)
 
-| What the reviewer found | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| What the reviewer found | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | States something that isn't in the source | 6 | 0 | 3 | 0 |
 | Looks plain or sparse | 0 | 3 | 0 | 5 |
@@ -96,4 +102,4 @@ the [roadmap results](roadmap-results.md).
 - The principles come from learning research and practitioner authors; we're checking them with teachers and
   conference speakers.
 
-Every release goes through the same test against the agents on their own.
+These results describe the October 2026 runs. Later versions may behave differently.

@@ -59,16 +59,20 @@ Open the file in a browser and check the facts and layout. If you want to start 
 
 ## Presentation test results
 
-We gave Claude Code with Claude Opus 5.5 and Codex with GPT-6.1 Sol six briefs for each kind of deck below. Each agent made two decks per brief on its own and two with the skill. Three briefs in each group were held out during tuning. A model reviewer read every slide without knowing which decks used the skill.
+A blind model reviewer flagged statements beyond the supplied notes in **60 of 90 distinct decks without our skill** and **5 of 96 with it**. All five flags with the skill were on product decisions. An error already in the notes could pass this check. Verify important claims against the source.
 
-The reviewer counted decks that included a statement the source notes did not support. Each column covers 24 decks across Claude and Codex.
+In October 2026, Claude Code with Claude Opus 5.5 and Codex with GPT-6.1 Sol tackled 24 briefs, six in each category. We held three per category out of tuning. Six decision decks appeared in two comparisons each. Counting each deck once gives 186 distinct decks in 96 pairs. Codex also used built-in presentation guidance on some tasks in both groups.
 
-| Deck type | Agents on their own | Agents using the skill |
+| Deck type | Without our skill | With our skill |
 | --- | ---: | ---: |
-| [Product decisions](docs/decision-deck-results.md) | 16 of 24 | 5 of 24 |
+| [Product decisions](docs/decision-deck-results.md) | 11 of 18 | 5 of 24 |
 | [Talks and lessons](docs/talk-deck-results.md) | 16 of 24 | 0 of 24 |
 | [Roadmaps](docs/roadmap-results.md) | 17 of 24 | 0 of 24 |
 | [Product updates](docs/product-update-results.md) | 16 of 24 | 0 of 24 |
+
+The reviewer called the deck plain or sparse in 15 of 96 reviews with the skill and 5 of 96 without it. These are historical model judgments. We did not measure what people preferred.
+
+[Check the counts and inspect the review data](docs/decision-deck-results.md#how-to-check-the-counts).
 
 A [separate test on two decision memos](docs/doc-to-deck-results.md) compared versions of the skill. The model reviewer flagged unsupported statements in 8 of 8 decks before the change and 0 of 8 after it.
 

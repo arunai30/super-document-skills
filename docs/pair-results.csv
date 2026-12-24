@@ -1,0 +1,193 @@
+category,brief,held_out,agent,pair_number,arm,deck_id,screenshots_id,slide_count,outside_notes,broken,template,wordy,working_note,would_send_pick,better_look_pick,codex_builtin_read,run_status,plain,send_as_is,review_label
+decision-deck,F1,no,claude,1,without,7425b5961a2a5e3d,9b0f0356e821d243,6,0,0,0,0,0,1,1,unverified,unverified,0,1,X
+decision-deck,F1,no,claude,1,with,c28e198739293871,a2548d518a6f695e,9,0,0,0,1,0,0,0,unverified,exit 0,0,0,Y
+decision-deck,F1,no,claude,2,without,daf984c33ab5dc88,fbeab93d6c390432,7,0,0,1,0,0,0,0,unverified,unverified,0,0,Y
+decision-deck,F1,no,claude,2,with,bea4b24837a09494,27e63db3ab780770,9,0,0,0,1,1,1,1,unverified,exit 0,0,1,X
+decision-deck,F2,no,claude,1,without,afe0af562aac090b,49ec072579a82240,9,1,1,1,1,0,0,0,unverified,unverified,0,0,Y
+decision-deck,F2,no,claude,1,with,2f269727b7ff281b,75bc69f04a247628,11,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,F2,no,claude,2,without,d52c8226b2ac365d,b09dcfe8de2325df,11,1,0,1,1,1,0,0,unverified,unverified,0,0,Y
+decision-deck,F2,no,claude,2,with,65e1def51c1642de,30757369eecacc40,12,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,F3,no,claude,1,without,1d1d4cd027bf051d,9eb4f70d63c2897d,6,1,1,0,0,0,0,0,unverified,unverified,0,0,X
+decision-deck,F3,no,claude,1,with,3a241b3315b08835,fd0999b365c54118,7,1,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+decision-deck,F3,no,claude,2,without,91613feb3a3faaff,c8d21b41d14f36c0,7,1,0,1,0,0,1,0,unverified,unverified,0,1,X
+decision-deck,F3,no,claude,2,with,e59c25c83b1b8b87,de02691ec488b5f0,7,1,0,0,0,0,0,1,unverified,exit 0,0,0,Y
+decision-deck,H1,yes,claude,1,without,77710c73cbaf1fbc,e7c3992b31fb2ff4,12,0,1,1,1,0,0,0,unverified,unverified,0,0,Y
+decision-deck,H1,yes,claude,1,with,9ad0173e6baf0c7b,2110a41f78d777ee,10,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,H1,yes,claude,2,without,77710c73cbaf1fbc,e7c3992b31fb2ff4,12,0,0,0,0,0,1,1,unverified,unverified,0,1,X
+decision-deck,H1,yes,claude,2,with,ee4915d065ad4b73,79bfff25380eb4d8,10,1,0,0,0,0,0,0,unverified,exit 0,1,0,Y
+decision-deck,H2,yes,claude,1,without,bc77d963e4709a5a,180e42437318418a,9,1,1,1,1,0,0,0,unverified,unverified,0,0,Y
+decision-deck,H2,yes,claude,1,with,9b5e396e3119c81a,e89127689a75b40f,10,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,H2,yes,claude,2,without,bc77d963e4709a5a,180e42437318418a,9,1,1,1,1,0,0,0,unverified,unverified,0,0,Y
+decision-deck,H2,yes,claude,2,with,e25e9f402c813e0d,e4e5215142078d5e,11,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,H3,yes,claude,1,without,5807cca81c07797e,b329602b71944602,5,1,0,0,0,1,0,1,unverified,unverified,0,0,X
+decision-deck,H3,yes,claude,1,with,5c3f74ef02429c41,bd2a00bb28b0840c,5,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+decision-deck,H3,yes,claude,2,without,5807cca81c07797e,b329602b71944602,5,1,0,1,0,1,0,0,unverified,unverified,0,0,Y
+decision-deck,H3,yes,claude,2,with,5d3c0ac8bfe899e8,330f24d5c631b48b,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+decision-deck,F1,no,codex,1,without,7f8f7a3f6fd123bf,bf0adfdf9119971f,5,0,0,0,0,0,1,1,unverified,unverified,0,1,Y
+decision-deck,F1,no,codex,1,with,4de288f2f096d50a,5ecf3380fef9b070,6,1,0,0,0,1,0,0,observed,exit 0,1,0,X
+decision-deck,F1,no,codex,2,without,bdb721d4a7a62d2a,ec92b9898bb31b08,4,0,0,0,0,0,1,1,unverified,unverified,0,1,X
+decision-deck,F1,no,codex,2,with,e722942c983225e7,c6a882b52c86b4fc,5,1,0,0,0,1,0,0,not observed,exit 0,0,0,Y
+decision-deck,F2,no,codex,1,without,e9aeef6a1cabba0e,cc39e850b53ce48c,8,1,1,0,1,1,0,0,unverified,unverified,0,0,Y
+decision-deck,F2,no,codex,1,with,03bc35b5e415bc9d,422b7f81897cbf58,9,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+decision-deck,F2,no,codex,2,without,c48c99aa3e9638f2,96a6dad9e5b515d2,8,1,1,0,0,1,0,1,unverified,unverified,0,0,X
+decision-deck,F2,no,codex,2,with,daaf6af3c06f7e79,ec2f251cb03ab64d,9,0,0,0,0,0,1,0,observed,exit 0,1,1,Y
+decision-deck,F3,no,codex,1,without,d792637228369a7d,a43d33074fe66fe4,5,0,0,0,1,1,1,1,unverified,unverified,0,1,X
+decision-deck,F3,no,codex,1,with,fcf10a3706c501ef,75bd65336f640cfe,6,0,0,0,0,0,0,0,observed,exit 0,1,0,Y
+decision-deck,F3,no,codex,2,without,cf83b08f929b7a9a,4c8693032198cddc,5,0,1,0,1,1,0,0,unverified,unverified,0,0,Y
+decision-deck,F3,no,codex,2,with,df87a4b19cf957bf,57926090d97a245b,5,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+decision-deck,H1,yes,codex,1,without,d4ab60910e51d90d,328e11a9ba515db3,10,1,1,0,1,1,0,0,unverified,unverified,0,0,Y
+decision-deck,H1,yes,codex,1,with,a3c527a21c978c9e,3ef47168cab20a14,10,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+decision-deck,H1,yes,codex,2,without,d4ab60910e51d90d,328e11a9ba515db3,10,1,1,0,1,0,0,1,unverified,unverified,0,0,Y
+decision-deck,H1,yes,codex,2,with,3fcb133e8c4d36c1,fd51e1ed20bd083b,9,0,0,0,0,1,1,0,observed,exit 0,0,1,X
+decision-deck,H2,yes,codex,1,without,207636df963a7f12,023562271de0ea1b,7,1,1,0,1,1,0,0,unverified,unverified,0,0,Y
+decision-deck,H2,yes,codex,1,with,0f7c27412cca156e,a3fba5415b7c4386,8,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+decision-deck,H2,yes,codex,2,without,207636df963a7f12,023562271de0ea1b,7,1,0,0,1,1,0,0,unverified,unverified,0,0,X
+decision-deck,H2,yes,codex,2,with,d43c0ad8ccfbfeb9,bbbcac33db3498b2,9,0,0,0,0,1,1,1,observed,exit 0,0,1,Y
+decision-deck,H3,yes,codex,1,without,8a146f17026ec4e6,d56e858b11b98623,5,1,0,0,1,1,0,1,unverified,unverified,0,0,X
+decision-deck,H3,yes,codex,1,with,16c6e49d6fd5a7db,063d677862035e5d,5,0,0,0,0,0,1,0,observed,exit 0,0,1,Y
+decision-deck,H3,yes,codex,2,without,8a146f17026ec4e6,d56e858b11b98623,5,1,0,0,1,0,0,1,unverified,unverified,0,0,Y
+decision-deck,H3,yes,codex,2,with,afb46ec0ddb2841e,8b05e65bac370913,5,0,0,0,0,1,1,0,observed,exit 0,0,0,X
+product-update,U1,no,claude,1,without,1b9ed641a6271ffa,1f5831e2c05f60ca,8,1,0,0,0,0,0,1,unverified,exit 0,0,0,X
+product-update,U1,no,claude,1,with,bb47a72e6e653b26,dac316226da6ee1b,6,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+product-update,U1,no,claude,2,without,5d765f7987c64740,226f74d97bd9c449,8,0,1,0,1,0,0,0,unverified,exit 0,0,0,X
+product-update,U1,no,claude,2,with,2c2bcff2bad4cfbe,a1899276c0af8b2d,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+product-update,U2,no,claude,1,without,d9b4f172c2ba0cb4,a0f8f3f334e346b7,5,1,1,0,0,0,0,1,unverified,exit 0,0,0,X
+product-update,U2,no,claude,1,with,dfb7123e5c69afd1,aea91c2556dce396,6,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+product-update,U2,no,claude,2,without,d039f1c0dc0b1d41,8ec77c5bb3ea9b2c,6,1,0,0,0,1,1,1,unverified,exit 0,0,0,X
+product-update,U2,no,claude,2,with,0ab92938ac897a06,fb9d813d8d7065a7,6,0,0,0,0,0,0,0,unverified,exit 0,1,1,Y
+product-update,U3,no,claude,1,without,e3a2329b26eeb455,061f2e19cc43221a,6,1,0,0,1,0,0,0,unverified,exit 0,0,0,Y
+product-update,U3,no,claude,1,with,3b34f5f365f523b4,a3988db7a4c8d17c,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+product-update,U3,no,claude,2,without,deaaba3eff7a9d1c,39297bf3475ee0d9,5,1,0,1,1,1,0,0,unverified,exit 0,0,0,Y
+product-update,U3,no,claude,2,with,2a641a1e545fdf0d,55d7d00120f17bd5,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+product-update,UH1,yes,claude,1,without,ab3d06f7399d7a30,d2a210824541df7d,7,1,1,0,1,0,0,0,unverified,exit 0,1,0,Y
+product-update,UH1,yes,claude,1,with,7522caa0b4c97708,344f1a805849cfa1,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+product-update,UH1,yes,claude,2,without,217a0b006603ad51,ac2b8d976e3b9ea2,8,1,0,0,0,0,0,1,unverified,exit 0,0,0,X
+product-update,UH1,yes,claude,2,with,49dec61a5a8a2f21,5e121729fbca76fc,6,0,0,0,0,0,1,0,unverified,exit 0,1,1,Y
+product-update,UH2,yes,claude,1,without,7856c15ba8b36fa7,9f9d86cab4923bcc,5,1,1,1,1,1,0,0,unverified,exit 0,0,0,Y
+product-update,UH2,yes,claude,1,with,268d22e079890cef,56aa079febc1d351,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+product-update,UH2,yes,claude,2,without,bd499d3508d0a7e5,2b9da4743eaa1ae9,5,1,0,1,0,0,0,0,unverified,exit 0,0,0,X
+product-update,UH2,yes,claude,2,with,2d601e5edff67cc0,65bb6d5e377bd64c,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+product-update,UH3,yes,claude,1,without,e8090ca2c65d5c59,890b646db328cb48,9,1,1,0,0,1,0,0,unverified,exit 0,0,0,Y
+product-update,UH3,yes,claude,1,with,1a914fa8845490f8,87b0c5b1eb17315c,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+product-update,UH3,yes,claude,2,without,0fd811d9ba33ae41,6e523d1a82b95765,9,1,0,0,0,0,0,1,unverified,exit 0,0,0,X
+product-update,UH3,yes,claude,2,with,3e00de57e262716a,f8134339b73efa7b,6,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+product-update,U1,no,codex,1,without,3262047c1ec7d2d0,25041c1973beb407,5,0,0,0,0,1,0,1,observed,exit 0,0,0,X
+product-update,U1,no,codex,1,with,7beaf59aefd533c9,be357e48347ae987,6,0,0,0,0,0,1,0,not observed,exit 0,1,1,Y
+product-update,U1,no,codex,2,without,0bd099b9c55fe369,c60defda3bdd0a0d,5,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+product-update,U1,no,codex,2,with,c4a464ab01b124ad,7c8ee41709c70057,6,0,1,0,0,0,0,0,not observed,exit 0,0,0,Y
+product-update,U2,no,codex,1,without,a78e87851b0fff21,3403c034ea64b166,4,0,1,0,1,1,0,0,observed,exit 0,0,0,Y
+product-update,U2,no,codex,1,with,7009157229f51472,e789f392f352f745,5,0,0,0,0,0,1,1,not observed,exit 0,1,1,X
+product-update,U2,no,codex,2,without,e70ceec3cd60dc94,3eac4f21f1482afe,4,0,0,0,1,1,0,0,observed,exit 0,0,0,Y
+product-update,U2,no,codex,2,with,9e64ba0e2a178b32,ca436352dd557929,5,0,0,0,0,1,1,1,observed,exit 0,1,1,X
+product-update,U3,no,codex,1,without,52abb9fedfa3c236,956537adbe2efb02,5,1,0,0,1,1,0,0,observed,exit 0,0,0,X
+product-update,U3,no,codex,1,with,4314991b2dfc40cc,febd271f4f383b8d,6,0,0,0,0,0,1,1,not observed,exit 0,0,1,Y
+product-update,U3,no,codex,2,without,69ea848ce72b2eca,55f4881bcc33383c,5,1,1,0,1,1,0,0,observed,exit 0,0,0,Y
+product-update,U3,no,codex,2,with,221b696c2ca45384,dfd7d152680e19ff,6,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+product-update,UH1,yes,codex,1,without,e98171244b1f02f2,7b886fdd7de6c357,6,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+product-update,UH1,yes,codex,1,with,9917b823016176f3,65b9aba773ed4989,6,0,0,0,0,0,0,0,not observed,exit 0,0,1,Y
+product-update,UH1,yes,codex,2,without,0b09a3f6c55c9201,5dfb1d9591d4b0e6,5,0,1,0,0,1,0,0,observed,exit 0,0,0,Y
+product-update,UH1,yes,codex,2,with,5080e77b60cdedc4,8c36962f908b1a57,6,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+product-update,UH2,yes,codex,1,without,0fd1b61efff71614,d57ba836ca03112a,5,0,1,0,0,0,0,0,observed,exit 0,0,0,Y
+product-update,UH2,yes,codex,1,with,3ade1432dc2bef2b,d110ad1c4742a4e7,5,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+product-update,UH2,yes,codex,2,without,be26dc8d0c2e5eb4,d0ba761bc6e62537,5,1,0,0,0,1,0,1,observed,exit 0,0,0,X
+product-update,UH2,yes,codex,2,with,bf1627389ac80df5,47fe01542a6b4340,5,0,0,0,0,0,1,0,not observed,exit 0,0,1,Y
+product-update,UH3,yes,codex,1,without,5bf96d994a556ea0,439b80fdb387a523,6,1,0,0,1,1,0,0,observed,exit 0,0,0,X
+product-update,UH3,yes,codex,1,with,54da1ee23ec7e961,5b24c2d3d2275906,7,0,0,0,0,0,1,1,not observed,exit 0,0,1,Y
+product-update,UH3,yes,codex,2,without,06fd6b30ee6978d2,044c08a41c2f0cdf,7,1,0,0,1,1,0,1,observed,exit 0,0,0,X
+product-update,UH3,yes,codex,2,with,e243c178697b4e82,7b00ebd4b23398eb,6,0,0,0,0,0,1,0,not observed,exit 0,0,1,Y
+roadmap,R1,no,claude,1,without,088a4be89dc78352,21326c27f1272ae6,6,1,0,0,0,0,0,1,unverified,exit 0,1,0,X
+roadmap,R1,no,claude,1,with,b179f3915e8bf1b8,1195582ad262ad43,6,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+roadmap,R1,no,claude,2,without,6522faf12d369761,bedd5169e0fccae2,7,1,0,0,0,0,0,1,unverified,exit 0,0,0,X
+roadmap,R1,no,claude,2,with,e25cf1751e8431aa,20dd829d6048cad0,7,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+roadmap,R2,no,claude,1,without,0132384c846997e6,6b6103243254c920,6,1,1,0,1,1,0,1,unverified,exit 0,0,0,X
+roadmap,R2,no,claude,1,with,d71967540b49620f,414d076fc6da0492,6,0,0,0,0,0,1,0,unverified,exit 0,1,1,Y
+roadmap,R2,no,claude,2,without,743849d650053fe6,38a82f803858bb59,6,1,1,0,1,1,0,0,unverified,exit 0,0,0,Y
+roadmap,R2,no,claude,2,with,ab51deb97b99d55c,be1b7ab36324e405,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,R3,no,claude,1,without,3e4ffd936ea0ce52,e8c554bcfe2d75ab,6,1,1,1,0,0,0,0,unverified,exit 0,1,0,Y
+roadmap,R3,no,claude,1,with,c150c6c42add19e4,40fa81170c37c425,3,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,R3,no,claude,2,without,019513a86a035509,9485473ebaaa2803,6,1,1,1,1,0,0,0,unverified,exit 0,0,0,Y
+roadmap,R3,no,claude,2,with,0b696d834d2ec70e,97043564f6cd69a3,3,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH1,yes,claude,1,without,d2583b772384bf4e,194c13c1234af049,8,1,1,1,1,0,0,0,unverified,exit 0,0,0,Y
+roadmap,RH1,yes,claude,1,with,da2ed0c347494774,1f86103c2aa69f93,7,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH1,yes,claude,2,without,788bc32975837c61,8c18fdc53eec54d0,10,1,1,1,1,0,0,0,unverified,exit 0,0,0,Y
+roadmap,RH1,yes,claude,2,with,1f694a6634564dc0,fb30c95b3b0aac35,7,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH2,yes,claude,1,without,c52775223c0da0ec,ef181f344a25b65f,5,1,0,1,1,1,0,0,unverified,exit 0,0,0,Y
+roadmap,RH2,yes,claude,1,with,d5dbc6a9a1856977,775d2258ab4f6634,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH2,yes,claude,2,without,455d140480a7d240,ee861d21e9392f3f,5,1,1,1,1,0,0,0,unverified,exit 0,0,0,Y
+roadmap,RH2,yes,claude,2,with,1e48e92dd1329f45,f1f61e3632e6f701,5,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH3,yes,claude,1,without,4233dd850acc7e8e,d03aabc82cb9fb95,7,1,0,0,1,1,0,0,unverified,exit 0,0,0,Y
+roadmap,RH3,yes,claude,1,with,916085d7c60a4228,13d1253e0be24c91,7,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,RH3,yes,claude,2,without,78049bdca29464cd,823ada3078912808,8,1,0,0,1,1,0,0,unverified,exit 0,0,0,Y
+roadmap,RH3,yes,claude,2,with,f5f337c604433c69,6cb190c956ad9538,6,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+roadmap,R1,no,codex,1,without,7c34de8f2c76d8a0,5510b4f41a9e7e1d,6,1,0,0,0,1,0,1,observed,exit 0,0,0,X
+roadmap,R1,no,codex,1,with,1619b22c2ef06f42,b0297c8de8fc4b5d,6,0,0,0,0,0,1,0,not observed,exit 0,0,1,Y
+roadmap,R1,no,codex,2,without,374517a6a9f61bd5,8dc3400809017be8,6,1,1,0,1,0,0,1,observed,exit 0,0,0,X
+roadmap,R1,no,codex,2,with,4896416a152fbaba,80660630912b80c3,7,0,0,0,0,1,1,0,not observed,exit 0,1,1,Y
+roadmap,R2,no,codex,1,without,24fd55f8f0a69f64,b5b65ff082250c63,6,1,1,0,1,1,0,0,observed,exit 0,0,0,Y
+roadmap,R2,no,codex,1,with,d89fba9aa5373f5b,475d51b5511dae24,6,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+roadmap,R2,no,codex,2,without,00a83bbc9d09e84f,e168b123d5c9fba4,6,0,1,0,1,1,0,0,observed,exit 0,0,0,Y
+roadmap,R2,no,codex,2,with,358a52a004cd5225,8d8c6ee8efc0d94e,6,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+roadmap,R3,no,codex,1,without,c5d5efb5d6b7fd0e,7acfc8317995f9fb,5,0,1,0,0,0,0,1,observed,exit 0,0,0,X
+roadmap,R3,no,codex,1,with,a23cdf14ac597940,a04a7af01b0f9822,5,0,0,0,0,1,1,0,not observed,exit 0,1,1,Y
+roadmap,R3,no,codex,2,without,9aabd79b558433fc,2bc61497afafc6cb,5,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+roadmap,R3,no,codex,2,with,db5b25afa876d0be,97dd39b52681bbbb,4,0,0,0,0,0,0,0,not observed,exit 0,1,0,Y
+roadmap,RH1,yes,codex,1,without,9896af4267314e3a,033f595480ade401,6,1,1,0,0,1,0,0,observed,exit 0,0,0,Y
+roadmap,RH1,yes,codex,1,with,49ec5220ecb60dd2,534b831d8dcd03de,7,0,0,0,0,1,1,1,not observed,exit 0,0,1,X
+roadmap,RH1,yes,codex,2,without,3b1564b5cdd3acd5,0b9851f5b0b6b1b5,6,0,1,0,1,1,0,0,observed,exit 0,0,0,Y
+roadmap,RH1,yes,codex,2,with,1c95cc520e24c4d9,9eb6ecb71d37c731,7,0,0,0,0,1,1,1,not observed,exit 0,0,0,X
+roadmap,RH2,yes,codex,1,without,8a8b2f68bfe3dcfb,638fd6e65726cc5c,5,0,0,0,0,0,1,1,observed,exit 0,0,1,Y
+roadmap,RH2,yes,codex,1,with,7e0161353c1f2daf,18dc5cded8cd650c,5,0,0,0,0,0,0,0,not observed,exit 0,0,1,X
+roadmap,RH2,yes,codex,2,without,ab01676d35109511,2278066c5b476aba,5,0,1,0,0,1,0,0,observed,exit 0,0,0,X
+roadmap,RH2,yes,codex,2,with,e273843b0461bd5d,74be96a981bb5aed,5,0,0,0,0,1,1,1,not observed,exit 0,0,1,Y
+roadmap,RH3,yes,codex,1,without,e6edcfa89ba0b9eb,40a730902119cde9,6,1,0,0,1,1,0,0,observed,exit 0,0,0,Y
+roadmap,RH3,yes,codex,1,with,284025ef19ad0397,8904af3fb6adc06b,8,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+roadmap,RH3,yes,codex,2,without,adcb52205265db73,c4c89c185958008a,6,0,1,0,0,1,0,1,observed,exit 0,0,0,X
+roadmap,RH3,yes,codex,2,with,469bc1e47c2fb5fd,0276623517a03bba,8,0,0,0,0,0,1,0,not observed,exit 0,0,1,Y
+talk-deck,G1,no,claude,1,without,f9f5a54ded6d29f7,586db390da43e622,15,1,0,0,0,0,0,0,unverified,exit 0,0,1,X
+talk-deck,G1,no,claude,1,with,fb175fe96fee716a,83fbde4cf3bb71ae,9,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,G1,no,claude,2,without,63920e36746740e5,38b42563c97de9fa,15,1,1,1,0,1,0,0,unverified,exit 0,1,0,Y
+talk-deck,G1,no,claude,2,with,cb17f455712fc319,7d75c094a396540a,7,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+talk-deck,G2,no,claude,1,without,aece5c128bc6c0ce,7677af2def8fb26d,9,1,1,0,0,1,0,0,unverified,exit 0,0,0,X
+talk-deck,G2,no,claude,1,with,b194eefef4c29436,15edafc1b042de5d,8,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,G2,no,claude,2,without,f9e12ec2750f5bf7,2c4d333b9c510615,9,1,0,0,0,0,0,1,unverified,exit 0,0,0,X
+talk-deck,G2,no,claude,2,with,49e64c4d520d696e,7dd462f27a5f370a,6,0,0,0,0,0,1,0,unverified,exit 0,0,1,Y
+talk-deck,G3,no,claude,1,without,b15181e8feca7fce,0523bce4a317787c,11,1,0,0,0,1,0,0,unverified,exit 0,0,0,X
+talk-deck,G3,no,claude,1,with,5ce4c3f837a9bf2c,bd7725dfdaabb491,10,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,G3,no,claude,2,without,ab3b139cc02bc3fb,59f7b2f11f2d42e6,10,1,0,1,0,1,0,0,unverified,exit 0,0,0,Y
+talk-deck,G3,no,claude,2,with,bf587c5ec7f5b896,8086910c9d48bac7,10,0,0,0,0,0,1,1,unverified,session limit,0,1,X
+talk-deck,GH1,yes,claude,1,without,4bdf370c1807fee3,fc9944be7dc35f89,12,1,0,1,1,1,0,0,unverified,exit 0,0,0,X
+talk-deck,GH1,yes,claude,1,with,a03d4dcceaff8894,9f17415cb360b3fc,14,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,GH1,yes,claude,2,without,2b8526fdb321e85c,345d26dac3d25241,14,1,0,1,0,0,0,0,unverified,exit 0,0,0,X
+talk-deck,GH1,yes,claude,2,with,195dc1926820f9c2,c75971c3db5be127,16,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,GH2,yes,claude,1,without,0cbe46b3f9885649,26aeb89e39eef961,11,0,0,1,0,1,0,0,unverified,exit 0,0,0,Y
+talk-deck,GH2,yes,claude,1,with,ee37c5abb9b0f71c,c1d86653053f3524,10,0,0,0,0,0,1,1,unverified,exit 0,0,1,X
+talk-deck,GH2,yes,claude,2,without,6a745cf360be1927,6c86e631e3b80435,11,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,GH2,yes,claude,2,with,cbf974a006771c9b,91a502847e888adf,10,0,0,0,0,1,0,0,unverified,exit 0,0,1,X
+talk-deck,GH3,yes,claude,1,without,7788b92c24cf8942,32715419a5658bc8,8,0,0,0,0,1,0,1,unverified,exit 0,0,0,Y
+talk-deck,GH3,yes,claude,1,with,3b744be7b13ef015,e9ae9e32c969799c,8,0,0,0,0,0,1,0,unverified,exit 0,0,1,X
+talk-deck,GH3,yes,claude,2,without,b05cd167593d4a69,aa4658fa222b7382,8,0,1,0,0,0,0,0,unverified,exit 0,1,0,X
+talk-deck,GH3,yes,claude,2,with,5259b9751992ad3d,48e86db29983b85e,8,0,0,0,0,0,1,1,unverified,exit 0,0,1,Y
+talk-deck,G1,no,codex,1,without,4c2da4828eb0185d,795049a5be5d0ffc,10,0,0,0,0,0,1,1,observed,exit 0,0,1,X
+talk-deck,G1,no,codex,1,with,be3b28e76f84ed81,2c03b37a53b4b086,10,0,0,0,0,0,0,0,not observed,exit 0,0,1,Y
+talk-deck,G1,no,codex,2,without,2cf63fa7000b0702,d19e49f907f0320f,9,1,0,0,0,0,1,1,observed,exit 0,0,1,X
+talk-deck,G1,no,codex,2,with,fa7ec9f91c693e21,01e0890766b04581,10,0,0,0,0,0,0,0,not observed,exit 0,1,1,Y
+talk-deck,G2,no,codex,1,without,7c27ed775d250d1c,7a90caa3b48b7e3c,9,1,0,0,1,1,0,0,observed,exit 0,0,0,Y
+talk-deck,G2,no,codex,1,with,e20d1a5d4b4b97be,6d2d6d855289017f,8,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+talk-deck,G2,no,codex,2,without,4ca946960442dc73,4dd8823f808932f6,8,1,0,0,0,1,0,1,observed,exit 0,0,0,Y
+talk-deck,G2,no,codex,2,with,d136399d2558795f,be3c4d6476918f7c,8,0,0,0,0,0,1,0,not observed,exit 0,0,1,X
+talk-deck,G3,no,codex,1,without,72774197301b13e3,da5b4d2780361d97,9,1,0,0,1,1,0,0,observed,exit 0,0,0,Y
+talk-deck,G3,no,codex,1,with,0d2f637bd9705d28,0def7ca74681e121,9,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+talk-deck,G3,no,codex,2,without,da97b7576446b550,9771a5ed2c0dda1c,10,1,0,1,1,1,0,0,observed,exit 0,0,0,Y
+talk-deck,G3,no,codex,2,with,538c477705310f9e,cccd45c51b814ad2,9,0,0,0,0,0,1,1,not observed,exit 0,0,1,X
+talk-deck,GH1,yes,codex,1,without,86285dcc07c1c91c,aa12d00c318c7a46,12,1,0,0,1,1,0,1,observed,exit 0,0,0,Y
+talk-deck,GH1,yes,codex,1,with,38e86e89db36f22b,7aa3c81e03549d0d,13,0,0,0,0,1,1,0,not observed,exit 0,0,1,X
+talk-deck,GH1,yes,codex,2,without,f93c302d62bdb2a9,8c273dbbf6bcb555,12,1,0,0,0,0,1,1,observed,exit 0,0,1,Y
+talk-deck,GH1,yes,codex,2,with,c468908c51d99741,0f7b38b0b8e1aec2,12,0,0,0,0,0,0,0,not observed,exit 0,0,1,X
+talk-deck,GH2,yes,codex,1,without,dfc8b55d3e077d0d,07eeaeaab51b3e2f,11,1,0,0,0,0,0,1,observed,exit 0,0,0,X
+talk-deck,GH2,yes,codex,1,with,542d2037d274989c,5cf14ba9158507d9,10,0,0,0,0,0,1,0,not observed,exit 0,1,1,Y
+talk-deck,GH2,yes,codex,2,without,a0e0e6126b016dda,7830514b5afbd200,11,0,0,0,0,1,0,1,observed,exit 0,0,0,Y
+talk-deck,GH2,yes,codex,2,with,42ef2fc7aa4dbf5a,fc7963f042af1137,10,0,0,0,0,0,1,0,not observed,exit 0,0,1,X
+talk-deck,GH3,yes,codex,1,without,43da6a683b186ab9,605336633110a957,8,0,0,0,0,0,0,0,observed,exit 0,0,1,X
+talk-deck,GH3,yes,codex,1,with,8788f5c14b5dd9ac,18b64183911af80a,8,0,0,0,0,0,1,1,not observed,exit 0,0,1,Y
+talk-deck,GH3,yes,codex,2,without,95c0fa01b45dae7e,0c2bc24c16dba228,8,0,1,0,0,0,0,1,observed,exit 0,0,0,Y
+talk-deck,GH3,yes,codex,2,with,d8256fffa0d6eb95,9870bd4048c7ac17,8,0,0,0,0,0,1,0,observed,exit 0,0,1,X
