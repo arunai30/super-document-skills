@@ -1,10 +1,158 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extend the pilot. Test the explanation.</title><style>
-:root{--ink:#1f2927;--paper:#f8f5ec;--sage:#cad6bd;--rust:#a43d26;--muted:#4d5b55;--line:#9fa89c}*{box-sizing:border-box}body{margin:0;background:#d2d1c8;color:var(--ink);font:20px/1.4 system-ui,sans-serif}.share-presentation{max-width:1280px;margin:auto}.share-slide{width:100%;aspect-ratio:16/9;min-height:720px;padding:56px 64px 48px;background:var(--paper);display:flex;flex-direction:column;border-bottom:12px solid #d2d1c8;position:relative}.share-slide:nth-child(2){background:var(--sage)}.share-slide:nth-child(4){background:var(--ink);color:var(--paper)}p,h1,h2,h3{margin-top:0}.kicker{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}.slide-title{font:500 50px/1.08 Georgia,serif;letter-spacing:-.03em;margin-bottom:26px;max-width:30ch}.cover .slide-title{font-size:76px;max-width:15ch}.cover .subtitle{font-size:26px;max-width:40ch}.cover .stamp{margin-top:auto;border-top:2px solid var(--ink);padding-top:22px;display:flex;justify-content:space-between;gap:30px}.cover .stamp p{margin:0;max-width:35ch}.cover .stamp strong{color:var(--rust)}.content{flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}.metric{font:500 110px/1 Georgia,serif;letter-spacing:-.05em;margin:8px 0}.metric small{font:500 26px/1.2 system-ui;letter-spacing:0}.metric-label{font-size:23px;margin-bottom:15px}.fine{font-size:16px;color:var(--muted);max-width:80ch}.slide-footer{font-size:12px;line-height:1.4;border-top:1px solid var(--line);margin-top:22px;padding-top:12px;display:flex;justify-content:space-between;gap:20px}.slide-footer p{margin:0;max-width:100ch}.slide-footer span{font:700 13px/1.4 ui-monospace,monospace;white-space:nowrap}.bar{height:32px;background:var(--ink)}.track{height:32px;background:#e9eddf;border-left:1px solid var(--ink);margin:18px 0}.chartscale{font-size:14px}.notcausal{border-top:2px solid var(--ink);padding-top:18px;font-size:21px;margin-top:26px}.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;max-width:520px;margin-top:20px}.dot{aspect-ratio:1;background:var(--ink);border:2px solid var(--ink)}.dot.open{background:transparent}.evidence-line{font-size:27px;max-width:30ch}.feedback{border-left:2px solid var(--ink);padding-left:32px}.feedback h3{font:500 52px/1 Georgia,serif;margin:20px 0 16px}.feedback p{max-width:27ch}.blockers{display:grid;grid-template-columns:1fr 1fr;gap:40px}.blocker{border-top:2px solid var(--sage);padding-top:22px}.blocker .metric{color:var(--sage);font-size:100px;margin-top:0}.blocker h3{font-size:28px}.warning{font-size:22px;border-left:4px solid #d69b74;padding-left:22px;margin-top:26px;max-width:65ch}.share-slide:nth-child(4) .fine{color:#ccd2c7}.ask{display:grid;grid-template-columns:.75fr 1.4fr;gap:64px}.duration{font:500 120px/1 Georgia,serif;color:var(--rust);margin-bottom:16px;letter-spacing:-.05em}.duration small{display:block;font:500 30px/1.2 system-ui;letter-spacing:0}.steps{list-style:none;margin:0;padding:0}.steps li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px 1fr;gap:14px}.steps li strong{font-size:20px}.steps li p{font-size:17px;margin:5px 0 0}.steps .n{font:700 14px/1.5 ui-monospace,monospace}.proposal{font-size:17px;border-top:2px solid var(--ink);padding-top:16px;margin-top:26px}@media(max-width:900px){.share-slide{aspect-ratio:auto;min-height:0;padding:36px 30px}.slide-title{font-size:42px}.cover .slide-title{font-size:62px}.cover .stamp{margin-top:50px}.two,.ask{gap:30px}.metric{font-size:82px}.dots{gap:7px}.duration{font-size:90px}}@media(max-width:600px){body{font-size:18px}.share-slide{padding:32px 24px 26px;border-bottom-width:10px}.kicker{font-size:11px;margin-bottom:20px}.slide-title{font-size:35px;max-width:100%}.cover .slide-title{font-size:48px}.cover .subtitle{font-size:21px}.cover .stamp{display:block}.cover .stamp p+p{margin-top:20px}.two,.blockers,.ask{grid-template-columns:1fr;gap:26px}.metric{font-size:83px}.metric-label{font-size:21px}.feedback{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.feedback h3{font-size:45px;margin-top:8px}.feedback p{max-width:none}.evidence-line{font-size:22px}.notcausal,.warning{font-size:18px}.blocker .metric{font-size:80px}.blocker h3{font-size:24px}.slide-footer{font-size:11px;gap:12px}.duration{font-size:88px}.fine{font-size:14px}.dots{max-width:350px}.proposal{font-size:16px}}@media print{@page{size:13.333333in 7.5in;margin:0}body{background:white}.share-presentation{max-width:none;width:1280px}.share-slide{width:1280px;height:720px;min-height:720px;aspect-ratio:auto;border:0;padding:56px 64px 48px;break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.share-slide:last-child{break-after:auto}}
-</style></head><body><main class="share-presentation">
-<section class="share-slide cover" id="slide-1" aria-labelledby="slide-title-1"><p class="kicker">Operations leadership · pilot decision</p><h1 class="slide-title" id="slide-title-1">Extend the pilot.<br>Test the explanation.</h1><div class="content"><p class="subtitle">First-task timing looks promising. The evidence supports another learning cycle—not a company-wide rollout.</p></div><div class="stamp"><p><strong>The ask:</strong> a two-week extension of the onboarding pilot.</p><p><strong>Decision status:</strong> proposed. Approval, owners, and budget are not agreed.</p></div><footer class="slide-footer"><p>Source throughout: Onboarding pilot readout, September 9, 2026.</p><span>01 / 05</span></footer></section>
-<section class="share-slide" id="slide-2" aria-labelledby="slide-title-2"><p class="kicker">The signal · first completed task</p><h2 class="slide-title" id="slide-title-2">The pilot cohort started sooner.<br>We cannot yet say why.</h2><div class="content"><div class="two"><article><p class="metric-label">Historical cohort · 12 new hires</p><div class="metric">4.0 <small>days</small></div><div class="track"><div class="bar" style="width:80%"></div></div></article><article><p class="metric-label">Pilot cohort · 24 new hires</p><div class="metric">2.5 <small>days</small></div><div class="track"><div class="bar" style="width:50%"></div></div></article></div><p class="chartscale">Median time to first completed task. Both bars start at zero and use a 0–5 day scale.</p><p class="notcausal"><strong>A 1.5-day difference, not a proven pilot effect.</strong> Roles, hiring dates, and managers differ; the cohorts were not randomized.</p></div><footer class="slide-footer"><p>Source: pilot readout. The difference is derived: 4.0 − 2.5 days. These are medians, not averages.</p><span>02 / 05</span></footer></section>
-<section class="share-slide" id="slide-3" aria-labelledby="slide-title-3"><p class="kicker">Supporting evidence · two different denominators</p><h2 class="slide-title" id="slide-title-3">Most hires reached a first task.<br>Manager feedback is incomplete.</h2><div class="content two"><article><p class="evidence-line"><strong>18 of 24</strong> pilot hires completed a first task within three days.</p><div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot open"></span><span class="dot open"></span><span class="dot open"></span><span class="dot open"></span><span class="dot open"></span><span class="dot open"></span></div><p class="fine" style="margin-top:16px">Each square represents one hire: 18 filled, six outlined. 75% is derived from 18 ÷ 24.</p></article><article class="feedback"><h3>3 of 6</h3><p>participating managers returned feedback.</p><p>Those three described self-serve guidance as useful.</p><p class="fine">The other three did not respond. This is not evidence of unanimous manager support.</p></article></div><footer class="slide-footer"><p>Source: pilot readout. No historical three-day completion share or additional manager responses were supplied.</p><span>03 / 05</span></footer></section>
-<section class="share-slide" id="slide-4" aria-labelledby="slide-title-4"><p class="kicker">Friction still visible</p><h2 class="slide-title" id="slide-title-4">Access and documentation<br>still interrupt onboarding.</h2><div class="content"><div class="blockers"><article class="blocker"><div class="metric">5</div><h3>Participants reported<br>access-permission blockers.</h3></article><article class="blocker"><div class="metric">4</div><h3>Participants reported<br>outdated documentation.</h3></article></div><p class="warning">Do not add these into “nine affected hires.” The groups may overlap; the unique total is unknown.</p><p class="fine">The readout does not show blocker severity, duration, or which participants experienced both.</p></div><footer class="slide-footer"><p>Source: pilot readout. Counts describe reported blockers, not a validated ranking of causal impact.</p><span>04 / 05</span></footer></section>
-<section class="share-slide" id="slide-5" aria-labelledby="slide-title-5"><p class="kicker">Proposed decision · learn before scaling</p><h2 class="slide-title" id="slide-title-5">Approve two more weeks<br>with a clearer learning plan.</h2><div class="content ask"><div><div class="duration">2<small>additional weeks</small></div><p>Extend the pilot.<br>Do not authorize broad rollout yet.</p></div><ol class="steps"><li><span class="n">01</span><div><strong>Capture the context.</strong><p>Record role and manager alongside first-task timing.</p></div></li><li><span class="n">02</span><div><strong>Classify the blockers.</strong><p>Make remaining access and documentation issues easier to distinguish.</p></div></li><li><span class="n">03</span><div><strong>Set accountable ownership.</strong><p>Agree the owner and budget before the extension begins.</p></div></li></ol></div><p class="proposal"><strong>Still open:</strong> approval, named owners, budget, and any rollout date. The extension is a proposal; the current evidence does not establish causality.</p><footer class="slide-footer"><p>Source: pilot readout for the extension proposal and open decisions. Owner/budget agreement is a recommended prerequisite.</p><span>05 / 05</span></footer></section>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two more weeks for the onboarding pilot</title>
+<style>
+* { box-sizing: border-box }
+:root { --ink:#182e29; --paper:#faf7ed; --sage:#ceddbe; --rust:#a1391f; --peach:#ffa881 }
+body { margin:0; background:#c2c6bd; color:var(--ink); font-family:Arial, sans-serif }
+main { max-width:1280px; margin:auto; container-type:inline-size }
+.share-slide {
+  aspect-ratio:16/9; display:flex; flex-direction:column; padding:4.8cqw 5.6cqw 3cqw;
+  background:var(--paper); font-size:2cqw; line-height:1.32; margin-bottom:1.2cqw
+}
+h1,h2,h3,p,dl,dd,figure,ol { margin:0 }
+h1,h2,.number,.measure strong { font:normal 5cqw/1.05 Georgia, serif; letter-spacing:-.035em }
+h1,h2,p,dd,li { text-wrap:balance }
+h2 { font-size:4.65cqw }
+.stage { flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:2.4cqw }
+footer,.tag,dt,figcaption { font:600 1.18cqw/1.4 "Courier New", monospace; text-transform:uppercase; letter-spacing:.075em }
+footer { display:flex; justify-content:space-between; gap:1em; border-top:1px solid; padding-top:1.05cqw }
+.tag { color:var(--rust) }
+h1 { font-size:7.4cqw; max-width:14em; margin:2.3cqw 0 3cqw }
+.cover .stage { align-items:flex-start }
+.cover p { max-width:34em; font-size:2.3cqw }
+.cover { border-top:1.4cqw solid var(--rust) }
+.timing { background:var(--sage) }
+figure { margin-bottom:3.4cqw }
+.measure { display:grid; align-items:center; grid-template-columns:23% 1fr 19%; gap:2cqw; padding-top:2.1cqw }
+.measure small { display:block; font-size:.8em }
+.measure strong { font-size:3.9cqw; text-align:right; white-space:nowrap }
+.track { height:3.8cqw; background:#f1f5e7 }
+.bar { height:100%; width:80%; background:var(--ink) }
+.pilot .bar { width:50%; background:var(--rust) }
+.explain { border-top:1px solid; padding-top:1.6cqw; font-size:2.35cqw }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:5.5cqw }
+.number { display:block; font-variant-numeric:lining-nums; font-size:8.3cqw; margin:1cqw 0 1.6cqw }
+.number small { font-size:.48em; letter-spacing:-.02em }
+.feedback dt,.feedback .number { color:var(--rust) }
+@media (min-width:801px) {
+  .feedback .pair { grid-template-columns:1fr; gap:2.5cqw }
+  .feedback dd { display:grid; grid-template-columns:33% 1fr; align-items:center; gap:3cqw }
+  .feedback .pair > div + div { border-top:1px solid; padding-top:2.2cqw }
+}
+.pair dd { font-size:2.26cqw }
+.pair dd p { text-wrap:pretty }
+.friction { background:var(--ink); color:var(--paper) }
+.friction .stage { gap:3.4cqw }
+.friction .number { color:var(--peach); font-size:10cqw; margin:0 }
+.friction dd { margin-top:.8cqw; font-size:2.65cqw }
+.friction .explain { color:var(--sage) }
+ol { list-style:none; padding:0; display:grid; gap:1.4cqw }
+li { border-top:1px solid; padding-top:1.3cqw; display:grid; grid-template-columns:29% 1fr; gap:2cqw; font-size:2.15cqw }
+li strong { color:var(--rust); font-size:.95em }
+.close p { margin-top:3.4cqw; font-size:2.35cqw; font-style:italic; text-wrap:balance }
+@media screen and (max-width:800px) {
+  .share-slide { aspect-ratio:auto; padding:32px 6vw 22px; font-size:18px; margin-bottom:10px }
+  h1 { font-size:clamp(40px,9vw,65px); margin:28px 0 }
+  h2 { font-size:clamp(32px,6vw,48px) }
+  .stage { padding:28px 0 36px }
+  .cover .stage { padding:12px 0 40px }
+  footer,.tag,dt,figcaption { font-size:13px; letter-spacing:.035em }
+  footer { padding-top:12px }
+  footer span:last-child { white-space:nowrap }
+  .cover p,.pair dd,.friction dd,.explain,li,.close p { font-size:19px }
+  .pair,ol { grid-template-columns:1fr; gap:26px }
+  .number,.friction .number { font-size:58px; margin:5px 0 }
+  .measure { grid-template-columns:1fr auto; gap:10px; padding-top:18px }
+  .measure strong { font-size:32px }
+  .track { grid-row:2; grid-column:1/-1; height:22px }
+  .friction .stage { gap:24px }
+  .explain,li { padding-top:14px }
+  li { grid-template-columns:1fr; gap:6px }
+  .close p { margin-top:24px }
+  figure { margin-bottom:24px }
+}
+@page { size:1280px 720px; margin:0 }
+@media print {
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .share-slide { margin:0; break-inside:avoid }
+  .share-slide + .share-slide { break-before:page }
+}
+</style>
+</head>
+<body>
+<main class="share-presentation style-fieldbook">
+  <section class="share-slide cover" id="slide-1" aria-labelledby="s1">
+    <div class="stage">
+      <span class="tag">Operations leadership · Proposal</span>
+      <h1 id="s1">Two more weeks for the onboarding pilot</h1>
+      <p>Before a company‑wide rollout, find out why the pilot group finished its first task sooner and where new hires got stuck.</p>
+    </div>
+    <footer><span>Onboarding pilot readout · September 9, 2026</span><span>01 / 05</span></footer>
+  </section>
+  <section class="share-slide timing" id="slide-2" aria-labelledby="s2">
+    <h2 id="s2">The pilot group finished 1.5 days sooner</h2>
+    <div class="stage">
+      <figure>
+        <figcaption>Median time to first completed task · 0 to 5 days</figcaption>
+        <div class="measure">
+          <span>Historical group<small>12 new hires</small></span>
+          <div class="track" aria-hidden="true"><div class="bar"></div></div>
+          <strong>4.0 days</strong>
+        </div>
+        <div class="measure pilot">
+          <span>Pilot group<small>24 new hires</small></span>
+          <div class="track" aria-hidden="true"><div class="bar"></div></div>
+          <strong>2.5 days</strong>
+        </div>
+      </figure>
+      <p class="explain">We can’t tell whether the pilot caused this difference. The groups differed in roles, hiring dates and managers. Assignment wasn’t random.</p>
+    </div>
+    <footer><span>Difference in medians · 4.0 − 2.5 days</span><span>02 / 05</span></footer>
+  </section>
+  <section class="share-slide feedback" id="slide-3" aria-labelledby="s3">
+    <h2 id="s3">Only half the managers gave feedback</h2>
+    <div class="stage">
+      <dl class="pair">
+        <div>
+          <dt>Pilot hires</dt>
+          <dd><span class="number">18 <small>of 24</small></span>
+            <p>finished a first task within three days. We don’t have the three‑day count for earlier hires.</p></dd>
+        </div>
+        <div>
+          <dt>Participating managers</dt>
+          <dd><span class="number">3 <small>of 6</small></span>
+            <p>replied. All three found the self‑service guidance useful. We don’t know how the others felt.</p></dd>
+        </div>
+      </dl>
+    </div>
+    <footer><span>Onboarding pilot · Completion and feedback</span><span>03 / 05</span></footer>
+  </section>
+  <section class="share-slide friction" id="slide-4" aria-labelledby="s4">
+    <h2 id="s4">Access and outdated guides got in the way</h2>
+    <div class="stage">
+      <dl class="pair">
+        <div><dt class="number">5</dt><dd>hires reported problems with access permissions.</dd></div>
+        <div><dt class="number">4</dt><dd>hires reported outdated documentation.</dd></div>
+      </dl>
+      <p class="explain">The same hire could report both problems. Depending on the overlap, between five and nine people reported at least one of these issues.</p>
+    </div>
+    <footer><span>Onboarding pilot · 24 new hires</span><span>04 / 05</span></footer>
+  </section>
+  <section class="share-slide close" id="slide-5" aria-labelledby="s5">
+    <h2 id="s5">Approve a two‑week extension</h2>
+    <div class="stage">
+      <ol>
+        <li><strong>Compare timing</strong><span>Record each hire’s role and manager alongside the time to their first completed task.</span></li>
+        <li><strong>Track obstacles</strong><span>Classify the remaining blockers and record which ones affect the same hire.</span></li>
+      </ol>
+      <p>The extension awaits approval. Leadership has yet to agree on owners, a budget or a date for any wider rollout.</p>
+    </div>
+    <footer><span>Operations leadership · Pilot decision</span><span>05 / 05</span></footer>
+  </section>
+</main>
+</body>
+</html>

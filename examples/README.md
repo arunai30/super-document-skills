@@ -110,13 +110,18 @@ and unresolved approval and ownership.
 **Request:** “Build a five-slide, read-alone HTML presentation for an operations
 leadership review.” [Read the exact request and all source notes](source-inputs.md#request-3--presentation).
 
-**Result:** a five-slide argument for a two-week pilot extension, with the limits
-of the evidence kept visible. Useful when a review needs a specific next step
-rather than a collection of results.
+**Edited example:** the pilot group finished its first task 1.5 days sooner.
+Slide 2 shows why that difference alone cannot tell us whether the pilot helped.
 
 [![Complete second slide comparing historical and pilot first-task times with a visible causality caveat.](previews/onboarding-pilot-deck.png)](previews/onboarding-pilot-deck.png)
 
-[Full HTML source](onboarding-pilot-deck.html) · [Get the presentation skill](../skills/create-html-presentation/SKILL.md)
+[Full HTML source](onboarding-pilot-deck.html) · [Presentation skill](../skills/create-html-presentation/SKILL.md) · [Install for Claude Code or Codex](https://shareartifacts.dev/skills#install)
+
+To try it locally, give your agent the [original request and notes](source-inputs.md#request-3--presentation)
+and ask it to use `create-html-presentation`. Check what it says about the
+five access problems and four reports of outdated documentation. One person
+could report both, so the number of people affected could be anywhere from
+five to nine.
 
 ## Help a client choose
 
@@ -163,7 +168,7 @@ The original report and explainer were inspected at desktop and 390/320px widths
 the deck was also checked slide by slide and in print.
 [Validation and compatibility details](../docs/usage-and-validation.md#validation).
 
-Five PNGs were captured in Chromium at 2× resolution on September 21, 2026.
+The onboarding slide preview was refreshed on December 24, 2026.
 [Capture details and source provenance](previews/README.md). The existing blueprint
 WebP is reused unchanged. The examples and previews are covered by the
 repository's [MIT license](../LICENSE).
