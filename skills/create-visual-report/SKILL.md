@@ -16,6 +16,8 @@ different file format, do not replace it with HTML; use suitable available
 format tools, or explain the limitation. Publishing is a separate, optional
 action described below.
 
+Optional example for readers · [See the growth report and try the same four rows](https://github.com/arunai30/super-document-skills/blob/main/examples/README.md#turn-results-into-a-decision)
+
 ## Find the report's job
 
 Identify what the reader must decide or understand and which source material is

@@ -4,23 +4,88 @@ These examples use made-up scenarios. Download the report, explainer,
 deck, or client brief to open it in a browser. View the weekly update on the
 website and the checkout diagram as an image.
 
-**New here? [Try the complete copy-paste example](try-it.md).**
+**New here? [Try the seat reservation explainer](try-it.md).**
 
 ## Turn results into a decision
 
-**Input:** four cohort rows, two engineering days, and a stakeholder claim that
-onboarding doubled conversion. The source does not establish that claim.
-
-**Request:** “Create a concise, visually distinctive HTML decision brief for our
-growth team.” [Read the exact request and all source notes](source-inputs.md#request-1--report).
-
-**Result:** a growth brief that compares counts and rates, keeps missing evidence
-visible, and recommends a bounded next step. Useful when a team needs to decide
-what to investigate before committing more resources.
+East had 40 more signups and two more activations. Did the new onboarding
+flow double conversion? Check the rates in this fictional growth report.
 
 [![Growth brief showing East and West activation rates, cohort counts, and why the rollout claim is unsupported.](previews/growth-decision-brief.png)](previews/growth-decision-brief.png)
 
-[Full HTML source](growth-decision-brief.html) · [Get the report skill](../skills/create-visual-report/SKILL.md)
+[Open the HTML source](growth-decision-brief.html) and choose **Download raw file**
+to read the full report locally. [Check the four rows](source-inputs.md#request-1--report).
+
+<details>
+<summary>Try the four rows with your agent</summary>
+
+If you have the [report skill](../skills/create-visual-report/SKILL.md), ask
+your agent to use `create-visual-report`. For a one-off report, you can
+[copy the report instructions from Share Artifacts](https://shareartifacts.dev/reports#report-instructions)
+instead. Paste the request below with all four rows. This practice copy
+omits the fictional notebook’s stray instruction to publish. Keep your
+result local.
+
+```text
+Create a concise, visually distinctive HTML decision brief
+for our growth team. We have two engineering days next week
+and must choose between investigating East onboarding or
+expanding West acquisition. Work locally: no account or MCP
+setup, and do not publish. Use the supplied data only. Show
+the evidence clearly and recommend a next step without
+pretending this proves a cause.
+
+Source: Growth experiment notebook, completed weekly
+cohorts. Activation means a first project created within
+seven days of signup. Both cohorts have completed the
+seven-day observation window.
+
+| Region | Signup cohort | Signups | Activated |
+|---|---|---:|---:|
+| East | August 24–30, 2026 | 200 | 40 |
+| West | August 24–30, 2026 | 150 | 45 |
+| East | August 31–September 6, 2026 | 240 | 42 |
+| West | August 31–September 6, 2026 | 160 | 48 |
+
+Stakeholder note: “East's new onboarding doubled
+conversion. Let's roll it out everywhere.” The notebook
+does not record rollout dates, traffic sources, or
+user-level assignment. There is no acquisition cost,
+revenue, implementation estimate, or experimental control.
+Next week's capacity is two engineering days, but neither
+option has an agreed owner.
+```
+
+**Check your result.** East went from 40 of 200 to 42 of 240, so its rate
+fell from 20% to 17.5%. West stayed at 30%. The notebook cannot tell us
+who saw the new onboarding flow or which option would earn more.
+
+</details>
+
+<details>
+<summary>Install just the report skill</summary>
+
+Check for an existing copy in your project or plugins. Reinstalling can
+replace local edits, so back them up outside the skill folder first.
+Review the [files](../skills/create-visual-report/), then run one command
+from your project. Choose project scope if prompted.
+
+**Codex**
+
+```sh
+npx skills add arunai30/super-document-skills --agent codex --skill create-visual-report --copy
+```
+
+**Claude Code**
+
+```sh
+npx skills add arunai30/super-document-skills --agent claude-code --skill create-visual-report --copy
+```
+
+Confirm your agent can find `create-visual-report`.
+[Other installation options](../docs/usage-and-validation.md#install)
+
+</details>
 
 ## Make a complex idea click
 
