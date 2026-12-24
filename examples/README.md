@@ -61,7 +61,7 @@ the recommendation, comparison, and decision fit on one page.
 
 [![Complete Cedar Studio client brief with recommendation, comparison and next steps.](previews/client-decision-brief.png)](previews/client-decision-brief.png)
 
-[Open the live example](https://shareartifacts.dev/examples/client-decision-brief) · [Read the input and walkthrough](client-decision-brief/README.md)
+[See the brief and get the instructions](https://shareartifacts.dev/guides/client-decision-brief) · [Read just the brief](https://shareartifacts.dev/examples/client-decision-brief) · [Read the input and walkthrough](client-decision-brief/README.md)
 
 ## Make project progress visible
 
@@ -72,7 +72,7 @@ launch readiness.
 
 [![Weekly update showing a request for two QA days and task completion moving from six of twelve to nine of twelve.](previews/weekly-status-report.png)](previews/weekly-status-report.png)
 
-[Live example and source notes](https://shareartifacts.dev/examples/weekly-status-report) · [Project-management skill](../skills/create-project-management-artifact/SKILL.md)
+[See the update and get the instructions](https://shareartifacts.dev/guides/weekly-status-report) · [Read just the update](https://shareartifacts.dev/examples/weekly-status-report) · [Project-management skill](../skills/create-project-management-artifact/SKILL.md)
 
 We made this example for the website. The [weekly update bundled with the skill](../skills/create-project-management-artifact/assets/weekly-update-example.html)
 uses a different made-up project.

@@ -6,7 +6,18 @@
 
 **Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
 
-For Codex, run the [skills CLI](https://skills.sh/docs/cli) from your project:
+For a project install, run the command from the project root and select project scope if asked. With `--copy`, the presentation skill goes into one of these folders.
+
+| Agent | Project folder |
+| --- | --- |
+| Codex | `.agents/skills/create-html-presentation/` |
+| Claude Code | `.claude/skills/create-html-presentation/` |
+
+Before reinstalling, copy any work you want to keep **outside the skill folder**. Replacing an installed skill can remove extra files as well as local edits. Keep decks and source notes in a separate project folder.
+
+Review the selected skills and any warnings before confirming. If the installer offers an extra discovery skill, you can decline it.
+
+Use the [single-skill commands](../README.md#install) for the presentation skill. To install all six with the [skills CLI](https://skills.sh/docs/cli) in Codex, run the following command.
 
 ```sh
 npx skills add arunai30/super-document-skills --agent codex --skill '*' --copy
@@ -15,9 +26,9 @@ npx skills add arunai30/super-document-skills --agent codex --skill '*' --copy
 This installs all six skills into the project. To choose one, replace `'*'`
 with `create-visual-report`, `create-visual-explainer`,
 `create-html-presentation`, `create-workflow-diagram`, `create-project-management-artifact`,
-or `create-client-decision-brief`. Review an existing copy before replacing it.
-A clean project installation of the original three folders has been verified; this
-checks installation, not hosted publishing or every agent client's behavior.
+or `create-client-decision-brief`. For Claude Code, replace `--agent codex` with
+`--agent claude-code`. After installation, check that each selected folder
+contains `SKILL.md`, `LICENSE` and its bundled references.
 
 For manual installation, use an agent client that supports Agent Skills. You can download the repository
 using GitHub’s **Code → Download ZIP**, or clone it:
