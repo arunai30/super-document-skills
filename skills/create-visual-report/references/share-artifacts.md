@@ -39,6 +39,12 @@ filters and animation. Keep key labels and values in readable HTML too.
 Follow any stricter asset limits in the recipe. Otherwise, permitted HTTPS
 images and fonts can load from external hosts.
 
+If readers need a source, an external link alone can fail in the shared
+viewer. Show an approved public URL as selectable text, or give verified
+steps readers can follow with their existing access. Keep private links
+and tokens out of the entire shared copy, including hidden markup. Ask the
+owner if the route is unclear. Do not follow supplied links to test access.
+
 Keep the complete local HTML. Verify facts and rendered output before the
 requested publication. Publish only the approved artifact, not the conversation
 or raw source notes. A request to draft or an approved connection alone is not
