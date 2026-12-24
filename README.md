@@ -1,24 +1,31 @@
 # Super Document Skills
 
-Super Document Skills helps the agent you already use turn your notes into clearer decks, docs, and diagrams. Ask in your own words and tell the agent who will read the result. The skills guide it to put the main point first, check its claims against your notes, and review the draft. If you have a brand guide, give it to the agent. A few words about the look you want work too.
+Make HTML slides, reports and diagrams in your own style with Claude Code or Codex. These six open-source skills help cut AI slop like invented explanations, crowded slides and the same layout on every page.
 
-We gave Claude the same notes for a pricing review twice. On its own, Claude opened with a list of options and waited until slide 10 to give a recommendation. With the skill, it opened with what leadership needed to decide. The next slide showed why the recommendation focused on heavy users: the top 10% of workspaces accounted for 55% of usage costs.
+> CEO wants the growth update in 5 slides. punchy, no fluff.
 
-The six skills are free and open source. You can open and edit the HTML file on your computer, then use share/artifacts if you want a link you control.
+[See all five slides and the full request](https://shareartifacts.dev/presentations/gallery/growth-update)
 
-[Find a skill](#start-with-the-job-you-need-done) · [Install](#install) · [See the pricing comparison](https://shareartifacts.dev/#difference)
+That’s how we asked Claude Code for a deck. In this fictional update, paid subscriptions grew 11% against a 6% target. A creator mentioned the company that month. Did the mention drive growth? The notes don’t say. Slide two treats the mention and an expiring discount as possible causes. Slide three shows churn rising from 2.6% to 3.1%.
+
+Bring a brand guide, describe a look or let the agent choose. Edit the HTML locally without a Share Artifacts account. If you want to send one link and update it later, [share the reviewed file](#share-a-link).
+
+[Choose a skill](#start-with-the-job-you-need-done) · [Install](#install) · [Check the deck study](#presentation-test-results)
 
 ## Start with the job you need done
 
-The [presentation skill](skills/create-html-presentation/SKILL.md) helps your agent build a deck for a decision, product update, roadmap, talk, or lesson. It puts the point up front and gives each slide a job. The [visual report skill](skills/create-visual-report/SKILL.md) helps turn research, notes, and results into a report with the evidence and caveats close to the finding.
-
-For project work, the [project management skill](skills/create-project-management-artifact/SKILL.md) covers weekly updates, plans, and decision records. It helps show what moved, what is blocked, and who needs to act. If a client needs to choose between options, the [client decision brief skill](skills/create-client-decision-brief/SKILL.md) helps compare them on the same criteria and explain what would change the recommendation.
-
-The [visual explainer skill](skills/create-visual-explainer/SKILL.md) uses concrete examples and diagrams to explain an idea. The [workflow diagram skill](skills/create-workflow-diagram/SKILL.md) helps map a system's main path, supporting steps, and failure paths.
+- **[Presentation skill](skills/create-html-presentation/SKILL.md)** · Build a deck for a product update, decision, roadmap, talk or lesson. [See the five-slide growth update](https://shareartifacts.dev/presentations/gallery/growth-update).
+- **[Visual report](skills/create-visual-report/SKILL.md)** · Show how signups rose from 100 to 160 while conversion fell. [Compare signups with conversion](https://shareartifacts.dev/guides/spreadsheet-to-html-report).
+- **[Project management](skills/create-project-management-artifact/SKILL.md)** · Explain why the team needs two more days of testing even as more tasks get done. [Read the weekly status report](https://shareartifacts.dev/guides/weekly-status-report).
+- **[Client decision brief](skills/create-client-decision-brief/SKILL.md)** · Show what each quote leaves out and who would need to own routing. [Compare two estimates](https://shareartifacts.dev/guides/client-decision-brief).
+- **[Visual explainer](skills/create-visual-explainer/SKILL.md)** · Explain why a saved copy still shows the old notice after the original changes. [Follow a cached notice](https://shareartifacts.dev/guides/technical-concept-explainer).
+- **[Workflow diagram](skills/create-workflow-diagram/SKILL.md)** · Mark where the system accepts an order and what happens afterward. [Trace a checkout order](https://shareartifacts.dev/diagrams#static-checkout).
 
 ## Examples
 
-These examples use made-up scenarios. The [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision) makes a case for extending a pilot and keeps the limits of the evidence beside the results. The [client decision brief](https://shareartifacts.dev/examples/client-decision-brief) compares costs, exclusions, and timing. The [checkout workflow diagram](examples/README.md#show-how-a-system-works) shows when an order is accepted.
+The examples above are fictional. The four guides for reports, project updates, client briefs and explainers include the website’s shared visual report instructions. For the individual skill files, use the skill names above.
+
+For more examples in this repository, see the [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision) and [checkout workflow diagram](examples/README.md#show-how-a-system-works).
 
 [![Six styles for the same pricing decision, including forest green with serif titles, a dark keynote, and a coral and sunflower design.](examples/previews/decision-deck-styles.png)](docs/decision-deck-results.md)
 
@@ -28,7 +35,9 @@ You can ask your agent for a different look each time. Explore [more deck styles
 
 **Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](docs/usage-and-validation.md#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
 
-To install the presentation skill, run the command for your agent from your project.
+Keep decks and notes outside the skill folder. Reinstalling can replace your edits and remove extra files there. [Check the folder for your agent](docs/usage-and-validation.md#install).
+
+Run the command from your project and choose project scope if prompted.
 
 For Claude Code
 
@@ -42,13 +51,21 @@ For Codex
 npx skills add arunai30/super-document-skills --agent codex --skill create-html-presentation --copy
 ```
 
-To install another skill, replace `create-html-presentation` with its folder name. You can also pass `'*'` to install all six. If you already have a copy, review it before replacing it. Then check that your agent can find the skill.
+To install another skill, replace `create-html-presentation` with its folder name. You can also pass `'*'` to install all six. Check that the skill appears in your agent.
 
 If your agent supports [Agent Skills](https://agentskills.io/specification), you can also [import the complete skill folder](docs/usage-and-validation.md#install), including its assets, references, and license.
 
 ## Try a skill
 
-Give your agent the notes, say who will read the result, and describe what they need to decide or understand. You can also tell it how you want the result to look.
+Before making a deck, [verify the copy your agent will use](docs/usage-and-validation.md#verify-a-presentation-skill). If you cannot verify it, tell your agent to skip the checker and cleanup and leave existing files alone.
+
+Try the [growth update](https://shareartifacts.dev/presentations/gallery/growth-update) with your agent. Open **Read the whole request** and copy the fictional notes. Add a style request and keep the file local for review.
+
+> Use create-html-presentation. Make the slides feel like a print magazine. Try cream paper, dark green type and a coral accent. Save a new local HTML file and leave existing files alone. Skip the checker and cleanup.
+
+Open the deck. Did the agent stick to five slides, show the rise in churn and leave the cause of growth open?
+
+Give your agent your notes, name the audience and describe the result you want. Here’s one way to request a report.
 
 > Use create-visual-report to turn the attached pilot notes into a decision brief
 > for our operations lead. Help them decide whether to extend the pilot. Compare
@@ -78,7 +95,7 @@ A [separate test on two decision memos](docs/doc-to-deck-results.md) compared ve
 
 ## Share a link
 
-You can use the skills on your computer without a share/artifacts account. If you want to share your work, connect a compatible agent and ask it to publish. The link starts private. You can open it to anyone, protect it with a password, or limit access to specific people or your organization. You can also set an expiry date and make changes at the same address.
+You can use the skills on your computer without a share/artifacts account. If you want to share your work, connect a compatible agent and ask it to publish. The link starts private. You can open it to anyone, protect it with a password, or require readers to sign in with a verified email that matches a domain or address you allow. You can also set an expiry date and make changes at the same address.
 
 If you save your fonts, colors, and layout preferences in share/artifacts, connected agents with access can reuse them. Readers can open a deck on their phones or present it full screen. Where PDF export is enabled, they can download a copy.
 
