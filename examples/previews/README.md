@@ -24,6 +24,10 @@ in `apps/web/src/lib/artifact-example-weekly-report-html.ts` at share-htmls
 revision `16dcd7b`. It is a curated example, not an independent skill-test result.
 The live site may change later.
 
+The [customer portal update](portal-weekly.png) shows the full
+[weekly report bundled with the project skill](../../skills/create-project-management-artifact/assets/weekly-update-example.html).
+We captured it in Chromium at 1280 CSS pixels wide with Source notes collapsed.
+
 The [checkout blueprint](../diagrams/checkout.webp) is the existing image from
 library revision ec81928, reused unchanged. See the [diagram vision](../../docs/diagram-vision.md).
 

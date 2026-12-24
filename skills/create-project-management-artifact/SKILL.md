@@ -16,6 +16,8 @@ static HTML. Do not replace an explicitly requested email, spreadsheet, document
 or slide deck with HTML. Use suitable available format tools or explain a
 capability limitation. Work locally without requiring an account or connection.
 
+[Weekly update example with the six source notes and a request to try locally](https://github.com/arunai30/super-document-skills/blob/main/examples/weekly-project-update.md)
+
 ## Choose the artifact by its job
 
 Identify the audience, their decision or action, the relevant time horizon, and

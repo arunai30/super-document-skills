@@ -1,6 +1,6 @@
 # See what your notes can become
 
-These six examples use made-up scenarios. Download the report, explainer,
+These examples use made-up scenarios. Download the report, explainer,
 deck, or client brief to open it in a browser. View the weekly update on the
 website and the checkout diagram as an image.
 
@@ -74,8 +74,9 @@ launch readiness.
 
 [See the update and get the instructions](https://shareartifacts.dev/guides/weekly-status-report) · [Read just the update](https://shareartifacts.dev/examples/weekly-status-report) · [Project-management skill](../skills/create-project-management-artifact/SKILL.md)
 
-We made this example for the website. The [weekly update bundled with the skill](../skills/create-project-management-artifact/assets/weekly-update-example.html)
-uses a different made-up project.
+The skill comes with a different example. All 12 staging checks passed,
+but four billing decisions still block the customer portal pilot.
+[See the portal update and try it with the six original notes](weekly-project-update.md).
 
 ## Show how a system works
 
