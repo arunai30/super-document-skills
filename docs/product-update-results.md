@@ -1,5 +1,7 @@
 # Product update deck: how it was tested
 
+We reviewed these decks in October 2026.
+
 The product-update recipe in [create-html-presentation](../skills/create-html-presentation/SKILL.md) is for the
 regular update a product manager gives leadership: where things stand against the goals, what changed, and
 what’s needed from the reader. The results below cover Claude and Codex with and without the skill,
@@ -15,7 +17,7 @@ matches the nuance in the data".
 
 ## The test
 
-- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice on its own and twice with the skill.
+- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice without our presentation skill and twice with it. Codex could also use built-in guidance. See [how the comparison was counted](decision-deck-results.md#how-to-check-the-counts).
 - **Requests:** six product updates written like real asks, with notes:
   - a monthly update where the overall number rose while one part fell
   - a quarterly review rolled up from three teams, in at most six slides, with nothing to decide
@@ -35,7 +37,7 @@ matches the nuance in the data".
 
 ## Results (24 decks each way)
 
-| What the reviewer found | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| What the reviewer found | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | States something that isn't in the notes | 11 | 0 | 5 | 0 |
 | Too long for what was asked | 5 | 0 | 6 | 0 |
@@ -45,14 +47,15 @@ matches the nuance in the data".
 | Looks plain or sparse | 1 | 2 | 0 | 3 |
 | Looks better of the pair | 5 of 12 | 7 of 12 | 5 of 12 | 7 of 12 |
 
-On the three held-out requests, the reviewer picked the deck made with the skill 6 of 6 times for Claude and 5 of 6
-for Codex.
+The model favored one anonymous label across the study. [Check the limits of these preferences](decision-deck-results.md#how-the-reviewer-chose-between-drafts).
+
+Asked which draft it would send (`would_send_pick`), the reviewer chose the one made with the skill in 6 of 6 held-out pairs for Claude and 5 of 6 for Codex.
 
 A separate check read every deck's text against a fixed list per request of what the reader needs (the skill never
 sees it). On the held-out requests, every deck covered everything, with or without the skill. The difference is
-what the agents added. In the same 12 held-out decks:
+what the agents added. The checker counted lines across 24 held-out decks, six per column.
 
-| Lines a checker found that the notes don't support | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| Lines a checker found that the notes don't support | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | Invented statements (plans, owners, deadlines, recommendations) | 18 | 0 | 20 | 0 |
 | Invented causes ("the October beat came from more people coming in") | 13 | 0 | 3 | 1 |
@@ -65,7 +68,7 @@ what the agents added. In the same 12 held-out decks:
 | A cause only when the notes give one; an unknown cause is called unknown | Plausible explanations made up for why a number moved | On their own, the agents invented causes in 10 of 24 decks |
 | Only the asks, plans, owners and dates in the notes; options set out alike, no recommendation the requester didn't make | Added deadlines, owners, 90-day plans and recommendations | Asked to "decide whether we build", 3 of 4 solo decks recommended building |
 | Results against target and the previous period; a total that rises while a part falls is said on the same slide | Headlines that read greener than the detail | Amazon's weekly business review; watermelon reporting |
-| Misses and surprises get the slides; on-track results share one scorecard | Long decks that repeat every number | Densest slide on the tuning requests: up to 235 words on their own, at most 139 with the skill |
+| Misses and surprises get the slides; on-track results share one scorecard | Long decks that repeat every number | Densest slide on the tuning requests: up to 235 words without this skill, at most 139 with the skill |
 | Several teams make one update, not a slide per team | Pasted team slides | r/ProductManagement 1qqt3kr |
 
 The router sends a regular update to this recipe and a one-off product decision to the
@@ -74,8 +77,8 @@ requests went to the right recipe on both agents.
 
 ## What's next
 
-- The reviewer called some skill decks sparse (5 of 24, against 1 of 24 on their own): a short table or a single
+- The reviewer called some skill decks sparse (5 of 24, against 1 of 24 without this skill): a short table or a single
   chart with space around it. Fuller slides that stay faithful are next.
 - The principles come from research and practitioner posts; we're checking them with working product managers.
 
-Every release goes through the same test against the agents on their own.
+These results describe the October 2026 runs. Later versions may behave differently.

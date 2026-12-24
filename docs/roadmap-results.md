@@ -1,12 +1,14 @@
 # Roadmap deck: how it was tested
 
+We reviewed these decks in October 2026.
+
 The roadmap recipe in [create-html-presentation](../skills/create-html-presentation/SKILL.md) is for the deck a
 product manager uses to get leadership to agree what gets built, in what order, and what that pushes out. The test also includes a customer-facing roadmap. The results cover Claude and Codex with and without
 the skill, including held-out briefs.
 
 ## What it solves
 
-What Claude and Codex got wrong on their own, in 24 roadmap decks made before the recipe existed, and what the
+What Claude and Codex got wrong without this skill, in 24 roadmap decks made before the recipe existed, and what the
 recipe does instead:
 
 - **Plans nobody made.** Every one of the 24 decks added owners, checkpoints, deadlines ("Decision needed
@@ -36,7 +38,7 @@ top reply was "Plan for one year. Commit to next quarter."
 
 ## The test
 
-- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice on its own and twice with the skill.
+- **Agents:** Claude Code with Claude Opus 5.5, and Codex with GPT-6.1 Sol. Each made every deck twice without our presentation skill and twice with it. Codex could also use built-in guidance. See [how the comparison was counted](decision-deck-results.md#how-to-check-the-counts).
 - **Requests:** six roadmap asks written like real ones, with notes:
   - an H1 roadmap for a CPO who wants quarters, where the work is 12 engineer-weeks over capacity and one item has a contract date
   - a new PM turning 14 unsized ideas into now / next / later, in at most six slides
@@ -50,7 +52,7 @@ top reply was "Plan for one year. Commit to next quarter."
 
 ## Results (24 decks each way)
 
-| What the reviewer found | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| What the reviewer found | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | States something that isn't in the notes | 12 | 0 | 5 | 0 |
 | Broken layout | 7 | 0 | 8 | 0 |
@@ -60,14 +62,15 @@ top reply was "Plan for one year. Commit to next quarter."
 | Looks plain or sparse | 2 | 1 | 0 | 3 |
 | Looks better of the pair | 3 of 12 | 9 of 12 | 6 of 12 | 6 of 12 |
 
-On the three held-out requests, the reviewer picked the deck made with the skill 6 of 6 times for Claude and 5 of 6
-for Codex.
+The model favored one anonymous label across the study. [Check the limits of these preferences](decision-deck-results.md#how-the-reviewer-chose-between-drafts).
+
+Asked which draft it would send (`would_send_pick`), the reviewer chose the one made with the skill in 6 of 6 held-out pairs for Claude and 5 of 6 for Codex.
 
 A separate checker read every held-out deck's text against a fixed list of what the reader needs (the skill never
 sees it). Coverage was the same with or without the skill (Claude 60 of 60, Codex 56 of 60). What changed is
 what the agents added:
 
-| Lines the checker found that the notes don't support (held-out, 6 decks each) | Claude on its own | Claude with the skill | Codex on its own | Codex with the skill |
+| Lines the checker found that the notes don't support (held-out, 6 decks each) | Claude without our skill | Claude with the skill | Codex without our skill | Codex with the skill |
 | --- | --- | --- | --- | --- |
 | Invented dates, estimates, owners, next steps or recommendations | 20 | 1 | 25 | 16 |
 | Other invented claims | 33 | 8 | 16 | 12 |
@@ -84,4 +87,4 @@ framed as "approve or decline" to the [decision deck](decision-deck-results.md) 
 - The principles come from Cagan, ProdPad, Aha! and practitioner threads; we're checking them with working product
   managers.
 
-Every release goes through the same test against the agents on their own.
+These results describe the October 2026 runs. Later versions may behave differently.
