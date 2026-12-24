@@ -125,9 +125,25 @@ test("a stalled preview exits with manual review advice and releases Chrome", { 
   await writeFile(hook, `
     import child from "node:child_process";
     import { syncBuiltinESMExports } from "node:module";
-    import { writeFileSync } from "node:fs";
+    import fs, { writeFileSync, writeSync } from "node:fs";
+    let profile;
+    const remove = fs.rmSync;
+    // The checker catches cleanup errors in its exit handler. Capture the
+    // outcome without deleting anything extra or changing what it throws.
+    fs.rmSync = (target, ...args) => {
+      if (target !== profile) return remove(target, ...args);
+      try {
+        const result = remove(target, ...args);
+        writeSync(2, "Profile removal returned at " + Date.now() + "; exists=" + fs.existsSync(target));
+        return result;
+      } catch (error) {
+        writeSync(2, "Profile removal failed at " + Date.now() + ": " + error.code);
+        throw error;
+      }
+    };
     const spawn = child.spawn;
     child.spawn = (...args) => {
+      profile = args[1].find(flag => flag.startsWith("--user-data-dir="))?.slice("--user-data-dir=".length);
       const browser = spawn(...args);
       writeFileSync("browser.pid", String(browser.pid));
       writeFileSync("launch.json", JSON.stringify({ executable: args[0], flags: args[1] }));
@@ -166,7 +182,23 @@ test("a stalled preview exits with manual review advice and releases Chrome", { 
   assert.throws(() => process.kill(pid, 0), { code: "ESRCH" });
   assert.equal(await readFile(deck, "utf8"), starter);
   assert.equal(await readFile(note, "utf8"), "previous review");
-  assert.deepEqual((await readdir(dir)).filter(name => /^(deck-check-|_check-)/.test(name)), []);
+  // Preserve the immediate assertion. A browser helper can also write after
+  // the parent exits, so take a second independent sample before teardown.
+  const checkDirectory = async phase => {
+    const leftovers = (await readdir(dir)).filter(name => /^(deck-check-|_check-)/.test(name));
+    if (leftovers.length) {
+      t.diagnostic(error.stderr.match(/Profile removal (?:returned at \d+; exists=(?:true|false)|failed at \d+: \w+)/)?.[0] ?? "No profile removal diagnostic");
+      for (const name of leftovers) {
+        const child = path.join(dir, name);
+        const entries = await readdir(child).catch(e => [e.code]);
+        t.diagnostic(JSON.stringify({ phase, at: Date.now(), name, entries: entries.slice(0, 12) }));
+      }
+    }
+    assert.deepEqual(leftovers, []);
+  };
+  await checkDirectory("immediate");
+  await new Promise(resolve => setTimeout(resolve, 500));
+  await checkDirectory("500 ms later");
 });
 
 test("a missing explicit browser never falls back to an installed one", async (t) => {
