@@ -37,7 +37,9 @@ You can ask your agent for a different look each time. Explore [more deck styles
 
 Keep decks and notes outside the skill folder. Reinstalling can replace your edits and remove extra files there. [Check the folder for your agent](docs/usage-and-validation.md#install).
 
-Run the command from your project and choose project scope if prompted.
+Want slides, reports and diagrams together in Claude Code? [Install all six as a Claude Code plugin](docs/claude-code.md) instead of using the standalone commands below.
+
+For the presentation skill alone, run one command from your project and choose project scope if prompted.
 
 For Claude Code
 

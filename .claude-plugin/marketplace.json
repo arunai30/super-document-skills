@@ -1,0 +1,12 @@
+{
+  "name": "share-artifacts",
+  "description": "Open-source skills for creating HTML documents with your agent.",
+  "owner": { "name": "arunai30" },
+  "plugins": [
+    {
+      "name": "super-document-skills",
+      "source": "./",
+      "description": "Create HTML presentations, reports and diagrams from your notes. Bring your own style and check the slides against your sources."
+    }
+  ]
+}

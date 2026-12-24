@@ -1,0 +1,9 @@
+{
+  "name": "super-document-skills",
+  "description": "Create HTML presentations, reports and diagrams from your notes. Use your own style, check claims against your sources and review slides for crowded layouts. Save files locally. Publishing through Share Artifacts is optional.",
+  "author": { "name": "arunai30" },
+  "homepage": "https://shareartifacts.dev/skills",
+  "repository": "https://github.com/arunai30/super-document-skills",
+  "license": "MIT",
+  "keywords": ["presentations", "html", "slides", "reports", "diagrams"]
+}
