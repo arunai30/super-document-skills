@@ -1,0 +1,30 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Slides and reports",
+      "description": "Turn notes into HTML slides or plot data.",
+      "skills": [
+        "create-html-presentation",
+        "create-visual-report"
+      ]
+    },
+    {
+      "title": "Projects and clients",
+      "description": "Write a weekly update or compare quotes.",
+      "skills": [
+        "create-project-management-artifact",
+        "create-client-decision-brief"
+      ]
+    },
+    {
+      "title": "Explainers and diagrams",
+      "description": "Explain a concept or trace a request.",
+      "skills": [
+        "create-visual-explainer",
+        "create-workflow-diagram"
+      ]
+    }
+  ]
+}

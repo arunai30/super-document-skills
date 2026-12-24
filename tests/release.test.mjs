@@ -10,7 +10,7 @@ const names = ["create-html-presentation", "create-visual-explainer", "create-vi
 const allNames = [...names, "create-project-management-artifact", "create-client-decision-brief"];
 const allowedFiles = [
   ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md", "docs/codex.md",
-  ".github/workflows/validate.yml", ".gitignore", "LICENSE", "README.md",
+  ".github/workflows/validate.yml", ".gitignore", "LICENSE", "README.md", "skills.sh.json",
   "docs/usage-and-validation.md", "examples/try-it.md",
   "examples/previews/README.md", "examples/previews/client-decision-brief.png",
   "examples/previews/weekly-status-report.png", "examples/previews/growth-decision-brief.png", "examples/previews/seat-count-explainer.png",
@@ -54,6 +54,18 @@ async function filesWithin(folder, relative = "") {
 
 test("public release contains only the six approved packages and selected support files", async () => {
   assert.deepEqual(await filesWithin(root), allowedFiles);
+});
+
+test("skills.sh lists each released skill exactly once without hiding or redirecting entries", async () => {
+  const config = JSON.parse(await readFile(path.join(root, "skills.sh.json"), "utf8"));
+  assert.deepEqual(Object.keys(config).sort(), ["$schema", "groupings", "notGrouped"]);
+  assert.equal(config.notGrouped, "bottom");
+  for (const group of config.groupings) {
+    assert.deepEqual(Object.keys(group).sort(), ["description", "skills", "title"]);
+    assert.ok(group.title.trim() && group.description.trim());
+    assert.ok(Array.isArray(group.skills) && group.skills.length > 0);
+  }
+  assert.deepEqual(config.groupings.flatMap(group => group.skills).sort(), [...allNames].sort());
 });
 
 test("each independently copied skill carries the full MIT notice", async () => {
