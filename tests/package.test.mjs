@@ -75,3 +75,10 @@ test("the presentation skill and repository overview point to the same worked de
     assert.ok((await readFile(path.join(root, file), "utf8")).includes(`](${url})`), file);
   }
 });
+
+test("the onboarding preview is a full 1280 by 720 slide", async () => {
+  const png = await readFile(path.join(root, "examples/previews/onboarding-pilot-deck.png"));
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(png.toString("ascii", 12, 16), "IHDR");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1280, 720]);
+});
