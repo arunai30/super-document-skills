@@ -35,7 +35,7 @@ You can ask your agent for a different look each time. Explore [more deck styles
 
 **Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](docs/usage-and-validation.md#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
 
-Keep decks and notes outside the skill folder. Reinstalling can replace your edits and remove extra files there. [Check the folder for your agent](docs/usage-and-validation.md#install).
+Keep decks and notes outside the skill folder. Before adding another agent or reinstalling, back up local edits and extra files outside the project. If Claude Code and Codex [share a skill folder](docs/usage-and-validation.md#install), installing for Codex alone can replace files Claude Code uses.
 
 Want all six skills together? Choose the [Claude Code plugin for this project](docs/claude-code.md) or the [Codex CLI plugin across projects](docs/codex.md). Use one setup to avoid duplicate skills. [Update an existing Codex plugin](docs/codex.md#update-the-codex-plugin).
 
