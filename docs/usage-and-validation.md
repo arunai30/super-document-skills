@@ -6,6 +6,8 @@
 
 **Already have the presentation skill?** Older copies can delete the `_check` folder beside your deck and run scripts in the deck. Skip the checker and cleanup until you [verify both files](#verify-a-presentation-skill). Review slides manually in the meantime. Back up local edits before replacing a skill.
 
+To use all six skills across projects in Codex, follow the [Codex CLI plugin guide](codex.md). Choose one installation method to avoid duplicate skills.
+
 For a project install, run the command from the project root and select project scope if asked. With `--copy`, the presentation skill goes into one of these folders.
 
 | Agent | Project folder |
