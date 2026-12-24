@@ -50,7 +50,7 @@ publishing. A public link preview can show this saved title even if the HTML
 title, show it for approval with the page and audience. Keep earlier approvals
 for unchanged choices.
 
-For explicit publication, use `publish_html` with the complete `html` and a
+For an approved **new** report, use `publish_html` with the complete `html` and a
 user-approved `title`. Omitted `sharing` means owner-only access. Use
 `{"mode":"public"}` only when the user explicitly chose public access. If an
 intended audience is ambiguous, clarify before opening access; do not silently
@@ -72,3 +72,24 @@ blindly publish again. Use `list_pages` and `get_page` to inspect possible recen
 matches; these return metadata by default. Do not guess when several artifacts
 match or read access is unavailable. Stop and explain what remains uncertain
 before any retry that could create a duplicate. Never invent a successful URL.
+
+## Update the same report
+
+Keep the complete authoring file with its page ID, URL and returned version
+privately after each successful publication or update.
+
+Before editing, confirm the target, saved title and version with `get_page`
+and the intended audience with `get_page_sharing`. Stop on any mismatch.
+An ordinary report needs the complete file for that version. Ask for it if
+missing. Never pair a version 7 file with version 8 from a later read.
+
+Show the revision for approval, including any title or style attribution
+change. Omitting `styleRef` clears attribution. Use `update_page` with the same
+`pageId`, full approved `html` and the reviewed version as `expectedVersion`.
+Only send `title` for an approved change. Preserve access.
+
+On conflict, reconcile with the latest matching file and seek fresh approval.
+If the result is uncertain, check the saved version and content before any
+retry. The hash covers sanitized HTML and may differ from the local file.
+If you cannot confirm what happened, stop and tell the owner.
+Verify the saved result and access, then return the same link.
