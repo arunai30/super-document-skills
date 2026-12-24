@@ -15,7 +15,9 @@ For a project install, run the command from the project root and select project 
 | Codex | `.agents/skills/create-html-presentation/` |
 | Claude Code | `.claude/skills/create-html-presentation/` |
 
-Before reinstalling, copy any work you want to keep **outside the skill folder**. Replacing an installed skill can remove extra files as well as local edits. Keep decks and source notes in a separate project folder.
+Before adding another agent or reinstalling, **back up local edits and extra files outside the project**. Keep decks and source notes in a separate project folder, outside the skill folders.
+
+The two paths above can lead to the same files. For example, if the Claude Code folder is a symbolic link to the Codex folder, installing for Codex alone can overwrite your Claude Code edits and delete extra files, even with `--copy`. For separate installations in a fresh project, use `--copy` for each agent from the start.
 
 Review the selected skills and any warnings before confirming. If the installer offers an extra discovery skill, you can decline it.
 
