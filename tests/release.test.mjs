@@ -227,11 +227,20 @@ test("Codex instructions use the shared catalog and distinguish plugin scope fro
   assert.deepEqual(blocks, [
     ["codex plugin marketplace add arunai30/super-document-skills",
       "codex plugin add " + id, "codex plugin list --marketplace " + catalog.name],
+    ["codex plugin marketplace upgrade " + catalog.name],
     ["codex plugin remove " + id, "codex plugin marketplace remove " + catalog.name],
   ]);
   assert.ok(guide.includes(plugin + ":create-html-presentation"));
   assert.match(guide, /across projects/);
   assert.ok((await read("README.md")).includes("](docs/codex.md)"));
+  assert.ok((await read("README.md")).includes("](docs/codex.md#update-the-codex-plugin)"));
+  const update = guide.split("## Update the Codex plugin")[1].split("## Remove the plugin")[0];
+  assert.match(update.split("```sh")[0], /back up.*outside the\s+plugin cache/i);
+  const reference = await read("skills/create-html-presentation/references/share-artifacts.md");
+  for (const text of [update, reference]) {
+    assert.ok(text.includes('{"format":"presentation"}'));
+    assert.match(text, /page .?title/);
+  }
   const usage = await read("docs/usage-and-validation.md");
   assert.ok(usage.includes("](codex.md)"));
   assert.ok(usage.includes("--agent codex --skill '*' --copy"));

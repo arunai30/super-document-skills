@@ -59,6 +59,30 @@ credit for growth? The notes leave the cause open.
 For a second format, try the [weekly report from six notes](../examples/weekly-project-update.md#request-and-source-notes).
 Skip its installation step.
 
+## Update the Codex plugin
+
+If you installed the plugin above, **back up any local edits outside the
+plugin cache first**. In Codex CLI 0.180.0, an update replaced edited files
+and removed extra files there even when the release stayed the same.
+Standalone project copies use a [separate install](usage-and-validation.md#install).
+
+Run this once for all projects using the same Codex settings.
+
+```sh
+codex plugin marketplace upgrade share-artifacts
+```
+
+Start a new session and ask Codex to check the installed copy.
+
+> Open the installed super-document-skills:create-html-presentation skill
+> and read its local `references/share-artifacts.md`. Which format does it
+> request for a saved deck style? Which title should I check before sharing?
+> Show the file path. Keep this read-only and offline.
+
+Look for `{"format":"presentation"}` and a check of the saved page title,
+which can differ from the HTML `<title>`. If the answer differs, use the
+path to check whether Codex read a separate project copy.
+
 ## Remove the plugin
 
 These commands affect all projects using the same Codex settings. Remove
