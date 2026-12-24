@@ -21,6 +21,7 @@ const allowedFiles = [
   "docs/doc-to-deck-results.md",
   "docs/diagram-vision.md", "examples/diagrams/checkout.webp",
   "examples/README.md", "examples/source-inputs.md",
+  "examples/weekly-project-update.md", "examples/previews/portal-weekly.png",
   "examples/growth-decision-brief.html", "examples/seat-count-explainer.html",
   "examples/onboarding-pilot-deck.html", "tests/package.test.mjs",
   "tests/release.test.mjs", "tests/check-mcp-contract.mjs", "tests/scenarios.json",
@@ -167,4 +168,18 @@ test("review rows reproduce the historical flags and distinct deck counts", asyn
   }
   // Pin the reviewed export even when a change would preserve the totals.
   assert.equal(createHash("sha256").update(csv.replaceAll("\r\n", "\n")).digest("hex"), "0cb853ad0c6d8aaa4664255135205cc1bd4456db237b3b9ae2e652f71a1e2842");
+});
+
+test("the weekly project walkthrough uses the six notes from the bundled report", async () => {
+  const folder = path.join(root, "skills", "create-project-management-artifact");
+  const skill = await readFile(path.join(folder, "SKILL.md"), "utf8");
+  const example = await readFile(path.join(root, "examples", "weekly-project-update.md"), "utf8");
+  const report = await readFile(path.join(folder, "assets", "weekly-update-example.html"), "utf8");
+
+  assert.ok(skill.includes("https://github.com/arunai30/super-document-skills/blob/main/examples/weekly-project-update.md"));
+  const notes = [...report.matchAll(/<li id="s\d+"><strong>(.*?)<\/strong> (.*?)<\/li>/g)]
+    .map(([, title, text]) => title + " " + text);
+  assert.equal(notes.length, 6);
+  const request = example.split("```text\n")[1].split("\n```")[0];
+  assert.deepEqual(request.split("\n\n").slice(1).map(note => note.replace(/\s+/g, " ")), notes);
 });
