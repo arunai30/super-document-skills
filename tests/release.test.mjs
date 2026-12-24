@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const names = ["create-html-presentation", "create-visual-explainer", "create-visual-report", "create-workflow-diagram"];
 const allNames = [...names, "create-project-management-artifact", "create-client-decision-brief"];
 const allowedFiles = [
+  ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md",
   ".github/workflows/validate.yml", ".gitignore", "LICENSE", "README.md",
   "docs/usage-and-validation.md", "examples/try-it.md",
   "examples/previews/README.md", "examples/previews/client-decision-brief.png",
@@ -182,4 +183,24 @@ test("the weekly project walkthrough uses the six notes from the bundled report"
   assert.equal(notes.length, 6);
   const request = example.split("```text\n")[1].split("\n```")[0];
   assert.deepEqual(request.split("\n\n").slice(1).map(note => note.replace(/\s+/g, " ")), notes);
+});
+
+test("the Claude Code catalog offers only the repository skills and tracks Git revisions", async () => {
+  const manifest = async (name) => JSON.parse(await readFile(path.join(root, ".claude-plugin", name + ".json"), "utf8"));
+  const catalog = await manifest("marketplace");
+  const plugin = await manifest("plugin");
+  assert.equal(catalog.name, "share-artifacts");
+  assert.equal(plugin.name, "super-document-skills");
+  assert.equal(plugin.repository, "https://github.com/arunai30/super-document-skills");
+  assert.deepEqual(Object.keys(plugin).sort(), ["author", "description", "homepage", "keywords", "license", "name", "repository"]);
+  assert.deepEqual(Object.keys(catalog).sort(), ["description", "name", "owner", "plugins"]);
+  assert.equal(catalog.plugins.length, 1);
+  const [entry] = catalog.plugins;
+  assert.deepEqual(Object.keys(entry).sort(), ["description", "name", "source"]);
+  assert.equal(entry.name, plugin.name);
+  assert.equal(entry.source, "./");
+  const guide = await readFile(path.join(root, "docs/claude-code.md"), "utf8");
+  assert.ok(guide.includes(`claude plugin install ${plugin.name} --marketplace arunai30/super-document-skills --scope local`));
+  assert.ok(guide.includes(`/${plugin.name}:create-html-presentation`));
+  assert.ok(guide.includes(`claude plugin uninstall ${plugin.name}@${catalog.name} --scope local`));
 });
