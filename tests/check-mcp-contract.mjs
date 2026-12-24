@@ -26,10 +26,10 @@ registerArtifactStyleTools(capture, {});
 const expectedInputs = {
   get_recipe: ["recipeId", "version"],
   get_artifact_style: ["format"],
-  publish_html: ["title", "html", "sharing", "styleRef"],
-  publish_presentation: ["title", "html", "presentation", "sharing"],
+  publish_html: ["title", "html", "generationId", "fonts", "sharing", "styleRef"],
+  publish_presentation: ["title", "html", "fonts", "presentation", "sharing", "styleRef"],
   list_pages: ["query", "status", "limit", "cursor"],
-  get_page: ["pageId"],
+  get_page: ["pageId", "includeDiagramSource", "includeHtmlSource"],
   get_page_sharing: ["pageId"],
 };
 const fingerprint = [];
@@ -42,8 +42,8 @@ for (const [name, fields] of Object.entries(expectedInputs)) {
 const parse = (name, input) => definitions.get(name).inputSchema.safeParse(input);
 for (const recipeId of ["visual-report", "infographic-explainer", "presentation-deck"]) assert.ok(parse("get_recipe", { recipeId }).success);
 assert.ok(parse("get_recipe", { recipeId: "client-decision-brief", version: 1 }).success);
-for (const format of ["report", "explainer"]) assert.ok(parse("get_artifact_style", { format }).success);
-assert.equal(parse("get_artifact_style", { format: "presentation" }).success, false);
+for (const format of ["report", "dashboard", "explainer", "presentation"]) assert.ok(parse("get_artifact_style", { format }).success);
+assert.equal(parse("get_artifact_style", { format: "slides" }).success, false);
 const html = "<!doctype html><html><head><title>Local fixture</title></head><body><main>Local fixture only</main></body></html>";
 assert.ok(parse("publish_html", { html, sharing: { mode: "private" } }).success);
 assert.ok(parse("publish_html", { html, sharing: { mode: "public" } }).success);
@@ -51,6 +51,20 @@ assert.ok(parse("publish_html", { html, sharing: { mode: "restricted", methods: 
 const deck = parse("publish_presentation", { html });
 assert.ok(deck.success);
 assert.deepEqual(deck.data.presentation, { schemaVersion: 1, aspectRatio: "16:9" });
+// A saved title can differ from the HTML title. Retain it and the exact
+// style reference without broadening access beyond the approved address.
+const title = "June attendance";
+const styleRef = { styleVersionId: "e81cfb30-4f67-450a-bc56-781d148ef43e", revision: 2, contentSha256: "a".repeat(64) };
+const sharing = { mode: "restricted", methods: { recipients: ["reader@example.org"] } };
+for (const name of ["publish_html", "publish_presentation"]) {
+  const result = parse(name, { html, title, sharing, styleRef });
+  assert.ok(result.success);
+  assert.equal(result.data.title, title);
+  assert.deepEqual(result.data.sharing, sharing);
+  assert.deepEqual(result.data.styleRef, styleRef);
+  assert.equal(parse(name, { html, title: "a".repeat(121) }).success, false);
+  assert.equal(parse(name, { html, styleRef: { ...styleRef, revision: 0 } }).success, false);
+}
 assert.equal(parse("publish_presentation", { html, styleRef: {} }).success, false);
 assert.equal(parse("publish_html", { html, sharing: { mode: "restricted", methods: { password: { action: "keep" } } } }).success, false);
 console.log("Optional MCP input contract passed (registration/schema validation only; no publishing).");

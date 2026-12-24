@@ -25,6 +25,6 @@ agree what gets built over the coming quarters, and in what order, means the roa
 learn or be persuaded means the general recipe. A user's explicit layout, template or style instructions win
 over a recipe's defaults.
 
-Work locally without an account or MCP. Publishing to share/artifacts is
-optional; each recipe says how, and [references/share-artifacts.md](references/share-artifacts.md)
-covers the connection, sharing and publication rules.
+Work locally without an account or MCP. For a requested saved share/artifacts
+style or optional publishing, read [the connection guide](references/share-artifacts.md)
+before drafting. Using a saved style does not authorize publication.

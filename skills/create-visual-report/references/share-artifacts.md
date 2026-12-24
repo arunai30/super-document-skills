@@ -32,20 +32,26 @@ Do not invent a reference or reuse a stale one. Attaching it requires
 
 ## Prepare and publish only when requested
 
-share/artifacts accepts static HTML/CSS. Do not include JavaScript, forms,
-iframes, embeds, SVG, canvas, refresh redirects, or live API connections. Use
-semantic HTML and CSS-built visuals. The first-party recipe can be stricter
-than the platform; preserve its self-contained asset constraints when following
-it. At platform level, publisher-selected HTTPS images and fonts may load from
-their remote hosts, so do not claim every permitted page is network-free.
+Use static HTML and CSS. Exclude JavaScript, forms, iframes, embeds, canvas,
+refresh redirects and live API calls. For charts, the host supports static
+inline SVG shapes, paths and text. Avoid `use`, `image`, `foreignObject`,
+filters and animation. Keep key labels and values in readable HTML too.
+Follow any stricter asset limits in the recipe. Otherwise, permitted HTTPS
+images and fonts can load from external hosts.
 
 Keep the complete local HTML. Verify facts and rendered output before the
 requested publication. Publish only the approved artifact, not the conversation
 or raw source notes. A request to draft or an approved connection alone is not
 permission to publish.
 
+Check the full HTML, including hidden text, and the exact page `title` before
+publishing. A public link preview can show this saved title even if the HTML
+`<title>` differs. Use only details cleared for readers. If you propose a
+title, show it for approval with the page and audience. Keep earlier approvals
+for unchanged choices.
+
 For explicit publication, use `publish_html` with the complete `html` and a
-distinctive `title`. Omitted `sharing` means owner-only access. Use
+user-approved `title`. Omitted `sharing` means owner-only access. Use
 `{"mode":"public"}` only when the user explicitly chose public access. If an
 intended audience is ambiguous, clarify before opening access; do not silently
 make a private document public. Restricted methods are OR alternatives: a
@@ -63,6 +69,6 @@ Return the actual URL, page ID, access mode, and any review limitation.
 
 If publication returns an uncertain state or its response is lost, do not
 blindly publish again. Use `list_pages` and `get_page` to inspect possible recent
-matches; these return metadata, not HTML. Do not guess when several artifacts
+matches; these return metadata by default. Do not guess when several artifacts
 match or read access is unavailable. Stop and explain what remains uncertain
 before any retry that could create a duplicate. Never invent a successful URL.
