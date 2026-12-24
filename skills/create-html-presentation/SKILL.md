@@ -6,6 +6,8 @@ description: Create narrative-led HTML slide decks for pitches, talks, lessons, 
 
 # Create an HTML presentation
 
+Optional example for readers · [See the five-slide growth update and original request](https://shareartifacts.dev/presentations/gallery/growth-update)
+
 This skill holds one recipe per kind of deck. Pick the recipe from the job the
 deck has to do, read only the files it names, and follow them.
 

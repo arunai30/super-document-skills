@@ -40,3 +40,38 @@ test("forward-test fixtures cover every skill and keep outputs local", async () 
     assert.ok(fixture.request && fixture.sources.length > 0);
   }
 });
+
+test("the report skill links to a local exercise with all four rows and no pasted publishing instruction", async () => {
+  const get = (file) => readFile(path.join(root, file), "utf8");
+  const entry = await get("skills/create-visual-report/SKILL.md");
+  const examples = await get("examples/README.md");
+  const inputs = await get("examples/source-inputs.md");
+  const request = inputs.split("## Request 1 — report")[1].split("## Request 2")[0].trim();
+  const section = examples.split("## Turn results into a decision")[1].split("## Make a complex idea click")[0];
+  assert.ok(entry.includes("https://github.com/arunai30/super-document-skills/blob/main/examples/README.md#turn-results-into-a-decision"));
+  assert.ok(section.includes("previews/growth-decision-brief.png"));
+  assert.ok(section.includes("(growth-decision-brief.html)"));
+  assert.ok(section.includes("https://shareartifacts.dev/reports#report-instructions"));
+  const practice = section.split("```text\n")[1].split("\n```")[0];
+  const normalize = value => value.replace(/\s+/g, " ").trim();
+  assert.equal(normalize(practice), normalize(request.split(" A pasted footer")[0]));
+  assert.match(normalize(practice), /do not publish/);
+  assert.doesNotMatch(practice, /ignore the user|publish this publicly/i);
+  const rows = practice.split("\n").filter(line => /^\| (East|West) /.test(line));
+  assert.equal(rows.length, 4);
+  const rates = rows.map(line => {
+    const [, region, , signups, activated] = line.split("|").map(value => value.trim());
+    return [region, Number(activated) * 100 / Number(signups)];
+  });
+  assert.deepEqual(rates, [["East", 20], ["West", 30], ["East", 17.5], ["West", 30]]);
+  for (const agent of ["codex", "claude-code"]) {
+    assert.ok(section.includes(`npx skills add arunai30/super-document-skills --agent ${agent} --skill create-visual-report --copy`));
+  }
+});
+
+test("the presentation skill and repository overview point to the same worked deck", async () => {
+  const url = "https://shareartifacts.dev/presentations/gallery/growth-update";
+  for (const file of ["README.md", "skills/create-html-presentation/SKILL.md"]) {
+    assert.ok((await readFile(path.join(root, file), "utf8")).includes(`](${url})`), file);
+  }
+});
