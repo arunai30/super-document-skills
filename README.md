@@ -99,7 +99,9 @@ A [separate test on two decision memos](docs/doc-to-deck-results.md) compared ve
 
 You can use the skills on your computer without a share/artifacts account. If you want a link, [prepare a copy for readers](https://shareartifacts.dev/share-html) and connect a compatible agent. Review the file and the title your agent will save before approving publication. A public preview can show that title.
 
-New pages default to owner-only access. For [named readers](https://shareartifacts.dev/guides/share-html-privately), select Specific people alone. A password or email domain gives readers another way in. You can also make a page public, set an expiry date and make changes at the same address.
+New pages default to owner-only access. For [named readers](https://shareartifacts.dev/guides/share-html-privately), select Specific people alone. A password or email domain gives readers another way in. You can also make a page public or set an expiry date.
+
+**Updating a report next week?** Keep the complete HTML file, page ID, link and version together in a private folder. In a new chat, [update the same report](docs/usage-and-validation.md#update-the-same-report) so readers can keep their link.
 
 If you save your fonts, colors, and layout preferences in share/artifacts, connected agents with access can reuse them. Readers can open a deck on their phones or present it full screen. Where PDF export is enabled, they can download a copy.
 

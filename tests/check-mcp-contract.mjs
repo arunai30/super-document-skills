@@ -31,6 +31,7 @@ const expectedInputs = {
   list_pages: ["query", "status", "limit", "cursor"],
   get_page: ["pageId", "includeDiagramSource", "includeHtmlSource"],
   get_page_sharing: ["pageId"],
+  update_page: ["pageId", "title", "html", "generationId", "expectedVersion", "fonts", "styleRef"],
 };
 const fingerprint = [];
 for (const [name, fields] of Object.entries(expectedInputs)) {
@@ -55,6 +56,12 @@ assert.deepEqual(deck.data.presentation, { schemaVersion: 1, aspectRatio: "16:9"
 // style reference without broadening access beyond the approved address.
 const title = "June attendance";
 const styleRef = { styleVersionId: "e81cfb30-4f67-450a-bc56-781d148ef43e", revision: 2, contentSha256: "a".repeat(64) };
+// Use the version reviewed with the local report. The schema only checks
+// the shape, so the server must still reject stale versions at write time.
+const revision = { pageId: "example_a", html, expectedVersion: 7, styleRef };
+assert.deepEqual(parse("update_page", revision).data, revision);
+assert.equal(parse("update_page", { ...revision, expectedVersion: 0 }).success, false);
+assert.equal(parse("update_page", { ...revision, html: undefined }).success, false);
 const sharing = { mode: "restricted", methods: { recipients: ["reader@example.org"] } };
 for (const name of ["publish_html", "publish_presentation"]) {
   const result = parse(name, { html, title, sharing, styleRef });

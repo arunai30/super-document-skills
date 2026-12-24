@@ -126,13 +126,21 @@ Approve the page, title and audience before publishing.
 
 The skill references explain how to use a saved style where supported and how to share through [share/artifacts](https://shareartifacts.dev).
 By default, new publications are owner-only. You choose who can open the link
-and can update the artifact at the same URL. You can keep and edit the local file after sharing.
+and can update the artifact at the same URL.
 Set up your account and manage saved styles in share/artifacts. Installing
 a skill requires only your agent client’s skill installation flow.
 
 See the [connection instructions](https://shareartifacts.dev/connect),
 [MCP tool reference](https://shareartifacts.dev/mcp), and
 [hosting pricing](https://shareartifacts.dev/pricing).
+
+### Update the same report
+
+After each successful publish or update, keep the complete HTML file with the page ID, link and version your agent returns. Save them privately outside the skill folder. A new chat can look up the version of an ordinary report, but it needs your file to edit the report.
+
+For example, if you saved version 7 and the page is now at version 8, find the file for version 8 before applying your changes. Otherwise you could overwrite someone else’s edits.
+
+Start with the [request to update an existing page](https://shareartifacts.dev/guides/update-html-without-changing-link). Check the audience and review the replacement before approving it. For scheduled runs, [set up a recurring report](https://shareartifacts.dev/guides/recurring-agent-report) in your agent’s scheduler.
 
 ## Validation
 
