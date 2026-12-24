@@ -105,6 +105,32 @@ test("each static deck check preserves existing files and blocks deck code and n
   assert.deepEqual(after.first, before.first);
 });
 
+test("the worked onboarding deck passes the published presentation checker", { timeout: 40000 }, async t => {
+  const { execFile } = await import("node:child_process");
+  const { copyFile, mkdtemp, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { promisify } = await import("node:util");
+  const dir = await mkdtemp(path.join(tmpdir(), "deck-example-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const deck = path.join(dir, "onboarding-pilot-deck.html");
+  await copyFile(new URL("../examples/onboarding-pilot-deck.html", import.meta.url), deck);
+
+  try {
+    const { stdout } = await promisify(execFile)(process.execPath, [path.join(folder, "scripts/check.mjs"), deck], {
+      cwd: dir, timeout: 35000,
+    });
+    assert.match(stdout, /^5 slides checked at 1280px and 390px/);
+    assert.match(stdout, /No problems found by the script/);
+  } catch (error) {
+    if (error.code === 3 && !process.env.CI && !process.env.CHROME_PATH && /was not found/.test(error.stdout)) {
+      t.skip("Chrome not available");
+      return;
+    }
+    t.diagnostic(error.stdout || error.message);
+    throw error;
+  }
+});
+
 test("a stalled preview exits with manual review advice and releases Chrome", { timeout: 40000 }, async (t) => {
   const { execFile } = await import("node:child_process");
   const { mkdir, mkdtemp, readdir, rm, writeFile } = await import("node:fs/promises");
