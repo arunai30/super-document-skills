@@ -16,6 +16,12 @@ retained by the current sanitizer. Put comparison labels and cost/source basis
 in visible paragraphs adjacent to their values/table, not only in removable
 wrappers. Inspect the sanitized layout, not just text-equality or removal counts.
 
+Check the full HTML, including hidden text, and the exact page `title` before
+publishing. A public link preview can show this saved title even if the HTML
+`<title>` differs. Use only details cleared for readers. If you propose a
+title, show it for approval with the page and audience. Keep earlier approvals
+for unchanged choices.
+
 If publication is explicitly authorized, confirm the intended recipients and
 permitted access, then use the connection's existing publishing workflow.
 Review feedback returned by publishing and correct unsupported markup without

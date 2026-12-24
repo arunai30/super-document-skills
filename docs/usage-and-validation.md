@@ -117,7 +117,10 @@ sharing the result.
 ## Optional publishing with share/artifacts
 
 Create and review the local file first. When you want a link you control,
-ask your agent to publish it through an already-connected, compatible MCP client.
+use a compatible agent connected to share/artifacts. [Prepare a reader copy](https://shareartifacts.dev/share-html)
+without private notes or hidden material. Check the exact title your agent will
+save. A public link preview can show it even when the HTML title is different.
+Approve the page, title and audience before publishing.
 
 The skill references explain how to use a saved style where supported and how to share through [share/artifacts](https://shareartifacts.dev).
 By default, new publications are owner-only. You choose who can open the link

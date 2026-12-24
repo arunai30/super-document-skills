@@ -33,19 +33,25 @@ needs `styles:read`.
 
 ## Prepare and publish only when requested
 
-The destination accepts static HTML/CSS, not JavaScript, forms, iframes, embeds,
-SVG, canvas, refresh redirects, or live API calls. Use semantic HTML and
-CSS-built visuals. The first-party recipe may impose stricter self-contained
-asset constraints; preserve them when following it. The platform can permit
-publisher-selected HTTPS images and fonts to load from remote hosts, so do not
-describe every permitted artifact as network-free.
+Use static HTML and CSS. Exclude JavaScript, forms, iframes, embeds, canvas,
+refresh redirects and live API calls. For charts, the host supports static
+inline SVG shapes, paths and text. Avoid `use`, `image`, `foreignObject`,
+filters and animation. Keep key labels and values in readable HTML too.
+Follow any stricter asset limits in the recipe. Otherwise, permitted HTTPS
+images and fonts can load from external hosts.
 
 Keep the complete local HTML. Check facts and rendered output before requested
 publication. Send only the approved explainer, never the raw conversation or
 private source material. Drafting or connection approval is not publication
 approval.
 
-For explicit publication, call `publish_html` with a distinctive `title` and the
+Check the full HTML, including hidden text, and the exact page `title` before
+publishing. A public link preview can show this saved title even if the HTML
+`<title>` differs. Use only details cleared for readers. If you propose a
+title, show it for approval with the page and audience. Keep earlier approvals
+for unchanged choices.
+
+For explicit publication, call `publish_html` with the approved `title` and the
 complete `html`. Omitted `sharing` is owner-only. Set `{"mode":"public"}` only
 for an explicitly public audience. Clarify an ambiguous audience before opening
 access. Restricted access methods are OR alternatives: configured password,
@@ -63,6 +69,6 @@ URL, page ID, access mode, and any uncompleted review.
 
 If the response is lost or publication is uncertain, do not blindly publish
 again. Check recent candidates with `list_pages` and `get_page`; these provide
-metadata, not HTML. If several candidates match or read access is missing, stop
+metadata by default. If several candidates match or read access is missing, stop
 and explain the uncertainty before any retry that could duplicate the artifact.
 Never invent a successful URL.

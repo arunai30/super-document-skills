@@ -21,17 +21,27 @@ IDs, and slide-local unique heading relationships described in the skill.
 The platform validates structure after sanitization; invalid decks are not
 published. Its viewer supplies presentation controls, so do not add your own.
 
-Use HTML/CSS only: no JavaScript, forms, iframes, embeds, SVG, canvas, refresh
-redirects, or live API calls. The first-party presentation recipe requires
-self-contained output without external assets; preserve that stricter constraint
-when following it. At platform level, permitted publisher-selected HTTPS images
-and fonts may load remotely, so do not claim all accepted pages are network-free.
+Use static HTML and CSS. Exclude JavaScript, forms, iframes, embeds, canvas,
+refresh redirects and live API calls. For charts, the host supports static
+inline SVG shapes, paths and text. Avoid `use`, `image`, `foreignObject`,
+filters and animation. Keep key labels and values in readable HTML too.
+Keep the presentation recipe self-contained. Other pages on the platform
+can load approved HTTPS images and fonts from external hosts.
 
-Keep the user's requested visual direction. There is no saved-style format named
-`presentation`: `get_artifact_style` supports only `report`, `dashboard`, and
-`explainer`. Do not fetch an unrelated format and call it a saved deck style.
-`publish_presentation` has no `styleRef` input. Styling a deck from supplied
-preferences is valid; claiming unsupported stored-style provenance is not.
+## Use a saved deck style when requested
+
+For a saved share/artifacts style, call `get_artifact_style` with
+`{"format":"presentation"}`. Apply the returned palette, typography and slide
+guidance as appearance preferences. Keep explicit user choices and source facts.
+If the connection lacks this format, permission or a configured style, explain
+what is missing and ask how to proceed unless the user gave a fallback.
+Never substitute a report style or activate a new style.
+
+When publishing an approved deck guided by that exact active style, pass its
+`styleVersionId`, `revision` and `contentSha256` together as `styleRef` if
+`publish_presentation` supports it. This requires `styles:read` and
+`pages:write`. Never invent or reuse a stale reference. It records the
+requested style. Check the rendered slides separately.
 
 ## Publish only the approved deck
 
@@ -41,6 +51,13 @@ completed. A requested publication may proceed with that disclosure; do not
 misrepresent visual QA as a server-enforced gate or claim unseen slides passed.
 
 Creating a draft or approving a connection is not permission to publish.
+
+Check the full HTML, including hidden text, and the exact page `title` before
+publishing. A public link preview can show this saved title even if the HTML
+`<title>` differs. Use only details cleared for readers. If you propose a
+title, show it for approval with the page and audience. Keep earlier approvals
+for unchanged choices.
+
 On an explicit publication request, send only the approved deck—not the
 conversation or raw private notes—to `publish_presentation` with `title`,
 complete `html`, and `presentation` containing `schemaVersion: 1` and
@@ -66,6 +83,6 @@ Return the actual URL, page ID, audience, and any remaining review limitation.
 
 If publication is uncertain or its response is lost, do not blindly repeat it.
 Use `list_pages` and `get_page` to inspect recent candidates; those tools return
-metadata, not source HTML. If candidates remain ambiguous or read permission is
+metadata by default. If candidates remain ambiguous or read permission is
 missing, stop and explain the uncertainty before a retry that could duplicate
 the deck. Never invent a successful result.

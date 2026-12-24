@@ -97,7 +97,9 @@ A [separate test on two decision memos](docs/doc-to-deck-results.md) compared ve
 
 ## Share a link
 
-You can use the skills on your computer without a share/artifacts account. If you want to share your work, connect a compatible agent and ask it to publish. The link starts private. You can open it to anyone, protect it with a password, or require readers to sign in with a verified email that matches a domain or address you allow. You can also set an expiry date and make changes at the same address.
+You can use the skills on your computer without a share/artifacts account. If you want a link, [prepare a copy for readers](https://shareartifacts.dev/share-html) and connect a compatible agent. Review the file and the title your agent will save before approving publication. A public preview can show that title.
+
+New pages default to owner-only access. For [named readers](https://shareartifacts.dev/guides/share-html-privately), select Specific people alone. A password or email domain gives readers another way in. You can also make a page public, set an expiry date and make changes at the same address.
 
 If you save your fonts, colors, and layout preferences in share/artifacts, connected agents with access can reuse them. Readers can open a deck on their phones or present it full screen. Where PDF export is enabled, they can download a copy.
 
