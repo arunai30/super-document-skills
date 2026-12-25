@@ -260,3 +260,29 @@ test("the install guide identifies both shipped presentation files before a deck
     assert.match(intro, /Skip the checker and cleanup/);
   }
 });
+
+test("chart value colors contrast with each preset's solid marks", async () => {
+  const html = await read("assets/starter.html");
+  // Use the body-text minimum even when a value is large on a desktop.
+  function luminance(hex) {
+    assert.match(hex, /^#[0-9a-f]{6}$/i);
+    const [r, g, b] = hex.slice(1).match(/../g).map(pair => {
+      const s = parseInt(pair, 16) / 255;
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  for (const style of [":root", ".style-default", ".style-editorial", ".style-bold", ".style-playful"]) {
+    const block = html.split(style + "{")[1].split("}")[0];
+    const colors = Object.fromEntries([...block.matchAll(/--([a-z-]+):([^;}]+)/g)].map(([, key, value]) => [key, value]));
+    for (const [mark, label] of [["accent", "on-accent"], ["other", "on-other"], ["accent-soft", "on-soft"]]) {
+      const ink = colors[label] === "var(--ink)" ? colors.ink : colors[label];
+      const [dark, light] = [ink, colors[mark]].map(luminance).sort((x, y) => x - y);
+      assert.ok((light + 0.05) / (dark + 0.05) >= 4.5, style + " " + mark);
+    }
+  }
+  assert.ok(html.includes(".label-on,.label-on-accent{fill:var(--on-accent)"));
+  for (const role of ["other", "soft"]) {
+    assert.ok(html.includes(`.mark-${role} + .label-on,.label-on-${role}{fill:var(--on-${role})`));
+  }
+});
