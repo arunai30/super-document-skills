@@ -10,7 +10,7 @@ const names = ["create-html-presentation", "create-visual-explainer", "create-vi
 const allNames = [...names, "create-project-management-artifact", "create-client-decision-brief"];
 const allowedFiles = [
   ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md", "docs/codex.md",
-  ".github/workflows/validate.yml", ".gitignore", "LICENSE", "README.md", "skills.sh.json",
+  ".github/workflows/validate.yml", ".gitattributes", ".gitignore", "LICENSE", "README.md", "skills.sh.json",
   "docs/usage-and-validation.md", "examples/try-it.md",
   "examples/previews/README.md", "examples/previews/client-decision-brief.png",
   "examples/previews/weekly-status-report.png", "examples/previews/growth-decision-brief.png", "examples/previews/seat-count-explainer.png",
@@ -54,6 +54,17 @@ async function filesWithin(folder, relative = "") {
 
 test("public release contains only the six approved packages and selected support files", async () => {
   assert.deepEqual(await filesWithin(root), allowedFiles);
+});
+
+test("Git preserves the exact bytes used in the presentation verification guide", async () => {
+  const attributes = await readFile(path.join(root, ".gitattributes"), "utf8");
+  const guide = await readFile(path.join(root, "docs/usage-and-validation.md"), "utf8");
+  for (const file of ["scripts/check.mjs", "recipes/_common.md"]) {
+    const relative = `skills/create-html-presentation/${file}`;
+    assert.ok(attributes.split(/\r?\n/).includes(`${relative} text eol=lf`), relative);
+    const bytes = await readFile(path.join(root, relative));
+    assert.ok(guide.includes(createHash("sha256").update(bytes).digest("hex")), relative);
+  }
 });
 
 test("skills.sh lists each released skill exactly once without hiding or redirecting entries", async () => {

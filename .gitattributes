@@ -1,0 +1,3 @@
+# Keep the hashes in docs/usage-and-validation.md valid on CRLF checkouts.
+skills/create-html-presentation/scripts/check.mjs text eol=lf
+skills/create-html-presentation/recipes/_common.md text eol=lf
