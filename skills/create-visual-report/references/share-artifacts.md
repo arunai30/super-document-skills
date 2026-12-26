@@ -1,6 +1,6 @@
 # Optional share/artifacts connection
 
-This reference is for an already connected compatible MCP client. Use the actual
+For MCP calls, use an existing compatible connection and the actual
 available tool names; clients may add a server prefix. No account or connection
 is required for the local report. Do not install tools, modify configuration,
 request tokens in chat, or start authorization as a side effect of creating it.
@@ -99,3 +99,15 @@ If the result is uncertain, check the saved version and content before any
 retry. The hash covers sanitized HTML and may differ from the local file.
 If you cannot confirm what happened, stop and tell the owner.
 Verify the saved result and access, then return the same link.
+
+## Publishing costs
+
+Keep local drafting free of plan prompts. If the user asks about cost,
+the first five successful publishing actions are free. Each publish, update,
+or republish counts as one. Check https://shareartifacts.dev/pricing for
+current terms. Do not guess how many actions remain.
+
+If a plan limit blocks a save, keep the local file and tell the user what
+was not saved. Do not retry automatically or start a purchase. Offer the
+plans page if needed. Before trying again, confirm the current version
+and access for an existing page and get fresh approval.
