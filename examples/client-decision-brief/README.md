@@ -21,10 +21,21 @@ pending. The scenario is made up. You can ask your agent to use your own style.
 
 ## Install and try
 
-From your project, select only this skill with the library's existing CLI flow:
+To install only this skill, choose one command below. Run it from your
+project folder and choose project scope if prompted. Before reinstalling
+or adding a second agent, [back up local edits and extra files outside the project](../../docs/usage-and-validation.md#install).
+Both agents can share the same folder.
+
+For Codex
 
 ```sh
 npx skills add arunai30/super-document-skills --agent codex --skill create-client-decision-brief --copy
+```
+
+For Claude Code
+
+```sh
+npx skills add arunai30/super-document-skills --agent claude-code --skill create-client-decision-brief --copy
 ```
 
 For manual installation, import the complete

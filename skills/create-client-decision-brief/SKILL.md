@@ -6,21 +6,21 @@ description: Create a client-facing brief for a pending choice from consultant n
 
 # Create a client decision brief
 
-Help a client understand a pending choice, its tradeoff, and what they are being
-asked to authorize. No account, connection, or product-specific tool is needed.
-Preserve an explicitly requested email, Word, PDF, slide, or other format.
-Otherwise produce a readable, self-contained static HTML brief.
+Optional example for readers · [Compare two estimates and see the source notes and skill files](https://github.com/arunai30/super-document-skills/blob/main/examples/client-decision-brief/README.md)
+
+Tell the client what to decide, the tradeoff and what approval would allow.
+No account, connection or special tool is required. Keep the requested format,
+including email, Word, PDF or slides. Otherwise write a self-contained static HTML brief.
 
 Read [the decision method](references/method.md) before drafting. It is the
-canonical method used by the first-party `client-decision-brief` recipe.
-Read [evidence and limits](references/evidence.md) when explaining or revising
-the method; its structure is not a guarantee of a correct decision.
+method for the first-party `client-decision-brief` recipe. When explaining or
+revising it, read [evidence and limits](references/evidence.md). It cannot
+guarantee a correct decision.
 
-For HTML, [brief.html](assets/brief.html) is an optional structural starter,
-not a fixed layout or a source of case facts. Replace bracketed instructions,
-remove unused sections, and adapt the number of options to the actual choice.
-Honor supplied visual preferences. Use aligned comparisons to expose a real
-tradeoff rather than repeating prose across decorative cards.
+The optional [HTML starter](assets/brief.html) supplies structure only.
+Replace placeholders, remove unused sections and match the actual number
+of options. Follow the requested style. Align comparisons to show tradeoffs
+and avoid repeating prose across decorative cards.
 
 Keep real text, semantic headings, language/title/viewport metadata, embedded
 CSS, accessible contrast, and a clear narrow-screen reading order. Use static
