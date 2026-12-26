@@ -33,6 +33,8 @@ test("the decision-deck starter keeps the presentation contract and the frame-an
   assert.match(starter, /<div class="stage"><div class="split">/);
   assert.doesNotMatch(starter, /class="[^"]*\bstage\s+(?:split|cols|steps)\b/);
   assert.match(await read("recipes/_common.md"), /Nest the grid inside/);
+  // Leave scroll room after the last counter without adding a printed page.
+  assert.ok(starter.includes("@media screen{main.share-presentation{padding-bottom:64px}}"));
   assert.doesNotMatch(starter, /<script|<iframe|<form|https?:\/\//i);
 });
 
