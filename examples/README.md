@@ -6,6 +6,10 @@ website and the checkout diagram as an image.
 
 **New here? [Try the seat reservation explainer](try-it.md).**
 
+[Open the five-slide growth update](https://shareartifacts.dev/presentations/gallery/growth-update)
+and select **Read the whole request** for the original prompt and fictional
+notes. Subscriptions grew 11%. Does the evidence on slide two explain why?
+
 ## Turn results into a decision
 
 East had 40 more signups and two more activations. Did the new onboarding

@@ -53,6 +53,10 @@ For Codex
 npx skills add arunai30/super-document-skills --agent codex --skill create-html-presentation --copy
 ```
 
+From the project root, look for `.agents/skills/create-html-presentation/SKILL.md`
+and [verify the copy Codex will use](docs/usage-and-validation.md#verify-a-presentation-skill)
+before running the slide checker.
+
 To install another skill, replace `create-html-presentation` with its folder name. You can also pass `'*'` to install all six. Check that the skill appears in your agent.
 
 If your agent supports [Agent Skills](https://agentskills.io/specification), you can also [import the complete skill folder](docs/usage-and-validation.md#install), including its assets, references, and license.
