@@ -78,6 +78,7 @@ try {
   const checker = hash('scripts/check.mjs')
   const instructions = hash('recipes/_common.md')
   match = [
+    'a721ac625441eef2092a4ec0cb0d60b23af9eb4a04c47052ebf309dcef331dc7',
     'ac5121417ec19a2b05205f247ea6c6bd9764f699b66d1e61e9680bcb22e0b289',
     'ab7ae8355102afa937b878781931830d8d5261be2665c3a20b35a200f84feb46'
   ].includes(checker) && [
@@ -94,6 +95,8 @@ process.exitCode = match ? 0 : 1
 
 - **Both files match** means the checker and review instructions match the versions listed here. The command accepts the GitHub, gallery and style instructions from the checker release and the two-column layout fix. A match does not check the layout in your starter. It checks only these two files. Use decks you trust.
 - **Any other result**, including an error or an uncertain folder, means you should skip the checker and cleanup. Keep existing files. Ask your agent to leave the deck unchecked and review the slides yourself. A mismatch can also mean a local edit or a newer release.
+
+The latest checker retries incomplete removal of its temporary browser profile. Earlier verified copies can leave temporary browser files behind after a stalled preview. To get the fix, install a fresh copy after backing up your changes.
 
 Earlier verified copies can ignore extra arguments. When preparing to share, run `node scripts/check.mjs deck.html --for-sharing` on a trusted deck after verification. Confirm the output includes “Checking slide labels for sharing”. If that line is missing, review each slide’s heading ID manually.
 
