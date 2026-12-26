@@ -129,7 +129,15 @@ five to nine.
 
 ### Check a one-slide edit
 
-Use a local copy of the [five-slide deck](onboarding-pilot-deck.html). On GitHub, choose **Download raw file**. Give the copy to your agent with this correction to the fictional data.
+**Would you send this slide?** In a fictional pilot of 24 hires, five reported access problems. A teammate corrected the number who reported outdated guides from four to six. Some people may have reported both. The slide still shows this caption.
+
+> The same hire could report both problems. Depending on the overlap, between five and nine people reported at least one of these issues.
+
+What’s the smallest possible number of people affected? What’s the largest?
+
+To try the edit yourself, open the [five-slide deck](onboarding-pilot-deck.html), choose **Download raw file** on GitHub and make a second copy. The answer below includes a plain-text edit you can do without an agent.
+
+**To test your agent**, give it the original file and this request.
 
 > Use create-html-presentation. The corrected count for outdated documentation is six hires. The original count of four was wrong. The access count is still five. We still don’t know how many people reported both. Update slide 4 and its conclusion in a new local file. Keep the other slides and styling intact. Show me what changed. Don’t publish anything.
 
@@ -137,6 +145,12 @@ Use a local copy of the [five-slide deck](onboarding-pilot-deck.html). On GitHub
 <summary>Check the answer</summary>
 
 **Six to eleven people** reported at least one problem. If all five people with access problems also reported outdated guides, there are six distinct people. If the groups are separate, there are eleven. Changing just the big number leaves the old range of five to nine in the caption.
+
+To make the correction by hand, open the second HTML file in a plain-text editor. Find `id="slide-4"`.
+
+1. Replace `4</dt><dd>hires reported outdated` with `6</dt><dd>hires reported outdated`.
+2. Replace `between five and nine` with `between six and eleven`.
+3. Save the file with its `.html` extension.
 
 Open both copies in your browser. Check that the caption fits on slide 4 and compare slides 1, 2, 3 and 5. For a deck you already shared through Share Artifacts, [review the changes before updating the same link](https://shareartifacts.dev/guides/update-html-without-changing-link#update-request).
 

@@ -25,7 +25,7 @@ Bring a brand guide, describe a look or let the agent choose. Edit the HTML loca
 
 The examples above are fictional. The four guides for reports, project updates, client briefs and explainers include the website’s shared visual report instructions. For the individual skill files, use the skill names above.
 
-[Try a one-slide correction](examples/README.md#check-a-one-slide-edit) in the [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision). Does your agent update the caption when a number changes? You can also explore the [checkout workflow diagram](examples/README.md#show-how-a-system-works).
+[Try a one-slide correction](examples/README.md#check-a-one-slide-edit) in the [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision). Can you spot the stale caption before you ask your agent? No install needed. You can also explore the [checkout workflow diagram](examples/README.md#show-how-a-system-works).
 
 [![Six styles for the same pricing decision, including forest green with serif titles, a dark keynote, and a coral and sunflower design.](examples/previews/decision-deck-styles.png)](docs/decision-deck-results.md)
 

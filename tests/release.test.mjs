@@ -267,7 +267,21 @@ test("the deck correction uses the shipped example and opens an optional public 
   assert.match(slide, /5<\/dt><dd>hires reported problems with access/);
   assert.match(slide, /4<\/dt><dd>hires reported outdated documentation/);
   assert.match(slide, /between five and nine/);
-  assert.match(section, /Six to eleven people/);
+  const challenge = section.split("<details>")[0];
+  assert.match(challenge, /24 hires/);
+  assert.doesNotMatch(challenge, /eleven|\b11\b/i);
+  const answer = section.split("<summary>Check the answer</summary>")[1].split("</details>")[0];
+  assert.match(answer, /Six to eleven people/);
+  const edits = [...answer.matchAll(/Replace `([^`]+)` with `([^`]+)`/g)];
+  assert.equal(edits.length, 2);
+  let corrected = deck;
+  for (const [, before, after] of edits) {
+    assert.equal(deck.split(before).length, 2);
+    assert.ok(slide.includes(before));
+    corrected = corrected.replace(before, after);
+  }
+  assert.match(corrected, /6<\/dt><dd>hires reported outdated documentation/);
+  assert.match(corrected, /between six and eleven/);
   assert.match(section, /optional public GitHub issue draft/);
   const issue = new URL(section.match(/\[Tell us what happened\]\(([^)]+)\)/)[1]);
   assert.equal(issue.origin + issue.pathname, "https://github.com/arunai30/super-document-skills/issues/new");
