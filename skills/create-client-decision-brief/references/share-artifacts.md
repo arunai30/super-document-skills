@@ -2,6 +2,10 @@
 
 Drafting works offline with the portable skill. Do not require an account or
 connection to create a useful brief, and do not switch hosting providers.
+If the user requests publishing through share/artifacts without a connection,
+keep the brief local and offer https://shareartifacts.dev/connect.
+Do not install tools, change configuration, start authorization, or ask
+for tokens in chat as part of drafting.
 
 With an existing compatible connection, call `get_recipe` without arguments
 to discover the backend catalog. When it includes `client-decision-brief`, use
@@ -29,3 +33,15 @@ changing material claims. Do not add a separate validation tool or treat a
 successful sanitizer response as proof the recommendation is correct.
 Inspect the actual delivered page and report only its returned, verified URL.
 Do not promise signatures, live updates, approval capture, or automatic sync.
+
+## Publishing costs
+
+Keep local drafting free of plan prompts. If the user asks about cost,
+the first five successful publishing actions are free. Each publish, update,
+or republish counts as one. Check https://shareartifacts.dev/pricing for
+current terms. Do not guess how many actions remain.
+
+If a plan limit blocks a save, keep the local file and tell the user what
+was not saved. Do not retry automatically or start a purchase. Offer the
+plans page if needed. Before trying again, confirm the current version
+and access for an existing page and get fresh approval.

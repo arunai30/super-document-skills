@@ -1,6 +1,6 @@
 # Optional share/artifacts connection
 
-Use this only with an already connected compatible MCP client. Clients may
+For MCP calls, use an existing compatible connection. Clients may
 prefix tool names; use the tools actually available. A local explainer requires
 no account or MCP. Do not install tools, change configuration, ask for tokens in
 chat, or start authorization as a side effect of creating it. If publication is
@@ -72,3 +72,15 @@ again. Check recent candidates with `list_pages` and `get_page`; these provide
 metadata by default. If several candidates match or read access is missing, stop
 and explain the uncertainty before any retry that could duplicate the artifact.
 Never invent a successful URL.
+
+## Publishing costs
+
+Keep local drafting free of plan prompts. If the user asks about cost,
+the first five successful publishing actions are free. Each publish, update,
+or republish counts as one. Check https://shareartifacts.dev/pricing for
+current terms. Do not guess how many actions remain.
+
+If a plan limit blocks a save, keep the local file and tell the user what
+was not saved. Do not retry automatically or start a purchase. Offer the
+plans page if needed. Before trying again, confirm the current version
+and access for an existing page and get fresh approval.

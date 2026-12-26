@@ -82,3 +82,23 @@ test("the onboarding preview is a full 1280 by 720 slide", async () => {
   assert.equal(png.toString("ascii", 12, 16), "IHDR");
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1280, 720]);
 });
+
+test("each optional publishing reference works without the repository README", async () => {
+  for (const name of skillNames) {
+    const local = file => readFile(path.join(root, "skills", name, file), "utf8");
+    const entry = await local("SKILL.md");
+    if (name === "create-project-management-artifact") {
+      assert.doesNotMatch(entry, /references\/share-artifacts\.md|shareartifacts\.dev\/pricing/);
+      continue;
+    }
+    assert.ok(entry.includes("references/share-artifacts.md"), name);
+    assert.doesNotMatch(entry, /Only when an existing compatible connection is relevant/, name);
+    const guide = (await local("references/share-artifacts.md")).replace(/\s+/g, " ");
+    assert.ok(guide.includes("https://shareartifacts.dev/connect"), name);
+    assert.ok(guide.includes("https://shareartifacts.dev/pricing"), name);
+    assert.match(guide, /first five successful publishing actions/i, name);
+    assert.match(guide, /publish, update, or republish/i, name);
+    assert.match(guide, /do not retry automatically/i, name);
+    assert.match(guide, /keep the local (draft|file)/i, name);
+  }
+});

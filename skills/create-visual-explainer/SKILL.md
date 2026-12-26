@@ -102,7 +102,8 @@ claim visual verification from valid markup alone.
 
 ## Optional share/artifacts workflow
 
-Only when an existing compatible connection is relevant, read
+For an explicit request to publish through share/artifacts, or when a
+connected recipe or saved style is relevant, read
 [references/share-artifacts.md](references/share-artifacts.md) for the
-`infographic-explainer` recipe, requested saved style, or explicit publication.
+`infographic-explainer` recipe, saved styles and publishing steps.
 Do not divert a local content task into connection setup or publishing.

@@ -109,7 +109,8 @@ source or review issue. Avoid a second lengthy report in the conversation.
 
 ## Optional share/artifacts workflow
 
-Only when an existing compatible connection is relevant, read
+For an explicit request to publish through share/artifacts, or when a
+connected recipe or saved style is relevant, read
 [references/share-artifacts.md](references/share-artifacts.md) for the
-`visual-report` recipe, requested saved style, or explicit publication. Creating
+`visual-report` recipe, saved styles and publishing steps. Creating
 a report does not require connecting, configuring an agent, or publishing it.

@@ -92,3 +92,15 @@ Use `list_pages` and `get_page` to inspect recent candidates; those tools return
 metadata by default. If candidates remain ambiguous or read permission is
 missing, stop and explain the uncertainty before a retry that could duplicate
 the deck. Never invent a successful result.
+
+## Publishing costs
+
+Keep local drafting free of plan prompts. If the user asks about cost,
+the first five successful publishing actions are free. Each publish, update,
+or republish counts as one. Check https://shareartifacts.dev/pricing for
+current terms. Do not guess how many actions remain.
+
+If a plan limit blocks a save, keep the local file and tell the user what
+was not saved. Do not retry automatically or start a purchase. Offer the
+plans page if needed. Before trying again, confirm the current version
+and access for an existing page and get fresh approval.
