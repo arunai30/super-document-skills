@@ -61,3 +61,22 @@ test("client brief can be copied independently with all local resources", async 
     await rm(scratch, { recursive: true, force: true });
   }
 });
+
+test("the optional client example leads to the notes, complete skill and live brief", async () => {
+  const entry = await readFile(path.join(skill, "SKILL.md"), "utf8");
+  const body = entry.slice(entry.indexOf("# Create a client decision brief"));
+  const example = "examples/client-decision-brief/README.md";
+  const link = "https://github.com/arunai30/super-document-skills/blob/main/" + example;
+  assert.ok(body.slice(0, 1500).includes("(" + link + ")"));
+  const walkthrough = await readFile(path.join(root, example), "utf8");
+  for (const file of ["references/method.md", "references/evidence.md", "assets/brief.html"]) {
+    assert.ok(body.slice(0, 1500).includes("(" + file + ")"));
+    assert.ok(walkthrough.includes("(../../skills/create-client-decision-brief/" + file + ")"));
+  }
+  assert.ok(walkthrough.includes("(source-notes.txt)"));
+  assert.ok(walkthrough.includes("(https://shareartifacts.dev/examples/client-decision-brief)"));
+  assert.ok(walkthrough.includes("(../../skills/create-client-decision-brief/)"));
+  for (const agent of ["codex", "claude-code"]) {
+    assert.ok(walkthrough.includes("npx skills add arunai30/super-document-skills --agent " + agent + " --skill create-client-decision-brief --copy"));
+  }
+});
