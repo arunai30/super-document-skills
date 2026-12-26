@@ -59,6 +59,22 @@ credit for growth? The notes leave the cause open.
 For a second format, try the [weekly report from six notes](../examples/weekly-project-update.md#request-and-source-notes).
 Skip its installation step.
 
+## Share a finished deck (optional)
+
+Keep the original file. Make a copy for readers and remove private notes,
+hidden material and logs before sharing it with anyone, including your
+agent. You can stop here and use the file locally.
+
+- **First time sharing?** [Prepare a reader copy](https://shareartifacts.dev/share-html).
+  Choose a presentation if you want to edit slides in a later chat.
+  Review the preview, saved title and audience before approving publication.
+- **Already shared through Share Artifacts?** [Update the same link](https://shareartifacts.dev/guides/update-html-without-changing-link#update-request).
+  Compare the correction with the current version before approving the update.
+
+Publishing through Codex requires a separate connection. The first five
+successful publishing actions are free. Each publish, update or republish
+counts as one. [See publishing plans](https://shareartifacts.dev/pricing).
+
 ## Update the Codex plugin
 
 If you installed the plugin above, **back up any local edits outside the
