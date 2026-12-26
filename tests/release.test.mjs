@@ -256,3 +256,21 @@ test("Codex instructions use the shared catalog and distinguish plugin scope fro
   assert.ok(usage.includes("](codex.md)"));
   assert.ok(usage.includes("--agent codex --skill '*' --copy"));
 });
+
+test("the deck correction uses the shipped example and opens an optional public draft", async () => {
+  const read = file => readFile(path.join(root, file), "utf8");
+  const examples = await read("examples/README.md");
+  assert.match(await read("README.md"), /examples\/README.md#check-a-one-slide-edit/);
+  const section = examples.split("### Check a one-slide edit")[1].split("\n## ")[0];
+  const deck = await read("examples/onboarding-pilot-deck.html");
+  const slide = deck.split('id="slide-4"')[1].split("</section>")[0];
+  assert.match(slide, /5<\/dt><dd>hires reported problems with access/);
+  assert.match(slide, /4<\/dt><dd>hires reported outdated documentation/);
+  assert.match(slide, /between five and nine/);
+  assert.match(section, /Six to eleven people/);
+  assert.match(section, /optional public GitHub issue draft/);
+  const issue = new URL(section.match(/\[Tell us what happened\]\(([^)]+)\)/)[1]);
+  assert.equal(issue.origin + issue.pathname, "https://github.com/arunai30/super-document-skills/issues/new");
+  assert.deepEqual([...issue.searchParams.keys()], ["title", "body"]);
+  assert.match(issue.searchParams.get("body"), /^Public issue.*No files, links, names or client details/);
+});

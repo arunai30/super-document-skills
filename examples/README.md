@@ -127,6 +127,23 @@ five access problems and four reports of outdated documentation. One person
 could report both, so the number of people affected could be anywhere from
 five to nine.
 
+### Check a one-slide edit
+
+Use a local copy of the [five-slide deck](onboarding-pilot-deck.html). On GitHub, choose **Download raw file**. Give the copy to your agent with this correction to the fictional data.
+
+> Use create-html-presentation. The corrected count for outdated documentation is six hires. The original count of four was wrong. The access count is still five. We still don’t know how many people reported both. Update slide 4 and its conclusion in a new local file. Keep the other slides and styling intact. Show me what changed. Don’t publish anything.
+
+<details>
+<summary>Check the answer</summary>
+
+**Six to eleven people** reported at least one problem. If all five people with access problems also reported outdated guides, there are six distinct people. If the groups are separate, there are eleven. Changing just the big number leaves the old range of five to nine in the caption.
+
+Open both copies in your browser. Check that the caption fits on slide 4 and compare slides 1, 2, 3 and 5. For a deck you already shared through Share Artifacts, [review the changes before updating the same link](https://shareartifacts.dev/guides/update-html-without-changing-link#update-request).
+
+</details>
+
+**Tried an edit?** [Tell us what happened](https://github.com/arunai30/super-document-skills/issues/new?title=Deck+edit+feedback&body=Public+issue.+Skip+anything+sensitive.+No+files%2C+links%2C+names+or+client+details.%0A%0A-+Did+you+try+the+example+or+edit+your+own+deck%3F+Which+agent+and+skill+did+you+use%3F%0A-+What+changed+as+expected%3F+What+went+wrong+or+stopped+you%3F%0A-+What+did+readers+actually+get+%28browser+link%2C+editable+slides%2C+PDF%2C+nothing+yet%2C+other%29%3F%0A-+Was+this+your+first+edit+with+this+skill+or+did+you+use+it+again+on+a+later+delivery%3F%0A-+Optional+for+real+work.+How+did+you+handle+delivery+before%3F+What%2C+if+anything%2C+did+you+pay+for%3F), even if you stopped. This opens an optional public GitHub issue draft. Anyone can read what you submit. Leave out files, links, names and client details.
+
 ## Help a client choose
 
 The Cedar Studio example compares two enquiry workflows, with matching
