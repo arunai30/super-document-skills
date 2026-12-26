@@ -4,7 +4,7 @@
 // Saves a 1280px screenshot of every slide in a fresh _check-* folder next to the deck.
 // Needs Node 22+ and Google Chrome or Chromium (set CHROME_PATH if it isn't found). No npm packages.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
@@ -56,6 +56,7 @@ if (!chromePath) {
 
 const deck = readFileSync(file).toString("base64");
 const profile = mkdtempSync(join(tmpdir(), "deck-check-"));
+const allocated = lstatSync(profile, { bigint: true });
 const chrome = spawn(chromePath, [
   // Keep this disposable macOS profile independent of the login keychain.
   // Chrome for Testing can otherwise stall before requesting the preview.
@@ -68,7 +69,15 @@ const chrome = spawn(chromePath, [
 // profile was allocated by this process, including on startup errors.
 process.on("exit", () => {
   if (chrome.exitCode === null && chrome.signalCode === null) chrome.kill();
-  try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 }); } catch { /* temporary profile */ }
+  // A file disappearing during recursive removal can leave the directory
+  // behind without an exception. Recheck identity before each bounded pass.
+  try {
+    for (let pass = 0; pass < 3; pass++) {
+      const current = lstatSync(profile, { bigint: true, throwIfNoEntry: false });
+      if (!current || !current.isDirectory() || current.dev !== allocated.dev || current.ino !== allocated.ino) break;
+      rmSync(profile, { recursive: true, force: true, maxRetries: pass === 0 ? 3 : 0, retryDelay: 200 });
+    }
+  } catch { /* Best effort only. Preserve the check result. */ }
 });
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));

@@ -300,3 +300,57 @@ test("chart value colors contrast with each preset's solid marks", async () => {
     assert.ok(html.includes(`.mark-${role} + .label-on,.label-on-${role}{fill:var(--on-${role})`));
   }
 });
+
+test("profile cleanup retries a silent partial removal only on the original directory", async t => {
+  const { spawnSync } = await import("node:child_process");
+  const { mkdtemp, readdir, rm, writeFile } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const dir = await mkdtemp(path.join(tmpdir(), "profile-test-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const deck = path.join(dir, "deck.html");
+  await writeFile(deck, await read("assets/starter.html"));
+  const hook = path.join(dir, "cleanup.mjs");
+  await writeFile(hook, `
+    import fs from "node:fs";
+    import child from "node:child_process";
+    import { syncBuiltinESMExports } from "node:module";
+    const spawn = child.spawn, remove = fs.rmSync;
+    let profile, calls = 0;
+    child.spawn = (_, args) => {
+      profile = args.find(a => a.startsWith("--user-data-dir=")).slice("--user-data-dir=".length);
+      fs.writeFileSync(profile + "/marker", "original");
+      return spawn(process.execPath, ["-e", ""], { stdio: ["ignore", "ignore", "pipe"] });
+    };
+    fs.rmSync = (target, options) => {
+      if (target !== profile) throw Error("unexpected cleanup target");
+      fs.appendFileSync("calls", "x");
+      calls++;
+      if (process.env.SCENARIO === "persistent") return;
+      if (calls === 1 && process.env.SCENARIO === "partial") return;
+      if (calls === 1 && process.env.SCENARIO === "replacement") {
+        fs.renameSync(target, "moved");
+        fs.mkdirSync(target);
+        fs.writeFileSync(target + "/marker", "replacement");
+        return;
+      }
+      return remove(target, options);
+    };
+    syncBuiltinESMExports();
+  `);
+  for (const [scenario, calls] of [["normal", 1], ["partial", 2], ["persistent", 3], ["replacement", 1]]) {
+    const cwd = await mkdtemp(path.join(dir, scenario));
+    const result = spawnSync(process.execPath, ["--import", hook, path.join(folder, "scripts/check.mjs"), deck], {
+      cwd, timeout: 5000, encoding: "utf8",
+      env: { ...process.env, CHROME_PATH: process.execPath, TMPDIR: cwd, TEMP: cwd, TMP: cwd, SCENARIO: scenario },
+    });
+    assert.equal(result.status, 3, result.stderr);
+    assert.match(result.stdout, /Chrome closed during the check/);
+    assert.equal(await readFile(path.join(cwd, "calls"), "utf8"), "x".repeat(calls), scenario);
+    const profiles = (await readdir(cwd)).filter(name => name.startsWith("deck-check-"));
+    if (scenario === "replacement" || scenario === "persistent") {
+      assert.equal(profiles.length, 1);
+      assert.equal(await readFile(path.join(cwd, profiles[0], "marker"), "utf8"),
+        scenario === "replacement" ? "replacement" : "original");
+    } else assert.deepEqual(profiles, []);
+  }
+});
