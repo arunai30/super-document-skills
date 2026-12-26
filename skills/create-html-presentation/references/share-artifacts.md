@@ -45,6 +45,12 @@ requested style. Check the rendered slides separately.
 
 ## Publish only the approved deck
 
+For the local review before sharing, run
+`node <this skill's folder>/scripts/check.mjs deck.html --for-sharing`.
+Look for “Checking slide labels for sharing” to confirm your copy supports it.
+Each slide’s `aria-labelledby` must point to a heading inside that slide with
+an ID unique across the document. The server checks the sanitized deck again.
+
 Retain the complete source HTML and review every slide as described in the
 skill. If rendering tools are unavailable, disclose that visual QA was not
 completed. A requested publication may proceed with that disclosure; do not
