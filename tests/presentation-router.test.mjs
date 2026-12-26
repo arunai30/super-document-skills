@@ -69,11 +69,11 @@ test("each static deck check preserves existing files and blocks deck code and n
     <img hidden src="http://127.0.0.1:${server.address().port}/fixture" onerror="document.querySelector('main').remove()">
     <style>@media(max-width:400px){body{min-width:800px}}</style></body>`);
   assert.notEqual(fixture, starter);
-  const run = async (html) => {
+  const run = async (html, ...flags) => {
     await writeFile(deck, html);
     let result;
     try {
-      result = await promisify(execFile)(process.execPath, [path.join(folder, "scripts/check.mjs"), deck], { timeout: 25000 });
+      result = await promisify(execFile)(process.execPath, [path.join(folder, "scripts/check.mjs"), deck, ...flags], { timeout: 25000 });
     } catch (error) {
       if (error.code === 3 && !process.env.CI && !process.env.CHROME_PATH) {
         t.skip("Chrome not available. Set CHROME_PATH to require the rendering test.");
@@ -97,6 +97,17 @@ test("each static deck check preserves existing files and blocks deck code and n
   };
   const before = await run(starter);
   if (!before) return;
+  const labels = starter
+    .replace('aria-labelledby="s1"', '')
+    .replace('aria-labelledby="s2"', 'aria-labelledby="missing"')
+    .replace('aria-labelledby="s3"', 'aria-labelledby="s2"')
+    .replace('aria-labelledby="s4"', 'aria-labelledby="slide-4"')
+    .replace('</body>', '<span id="s5"></span></body>');
+  const offline = await run(labels);
+  assert.doesNotMatch(offline.out, /aria-labelledby/);
+  const sharing = await run(labels, "--for-sharing");
+  assert.match(sharing.out, /Checking slide labels for sharing/);
+  assert.deepEqual([...sharing.out.matchAll(/slide (\d+): set aria-labelledby/g)].map(m => m[1]), ["1", "2", "3", "4", "5"]);
   const after = await run(fixture);
   assert.ok(after);
   assert.match(after.out, /contains 1 script element/);
@@ -248,6 +259,7 @@ test("the install guide identifies both shipped presentation files before a deck
   const { createHash } = await import("node:crypto");
   const manual = await readFile(new URL("../docs/usage-and-validation.md", import.meta.url), "utf8");
   const section = manual.split("## Verify a presentation skill\n")[1].split("\n## ")[0];
+  assert.ok(section.includes("ab7ae8355102afa937b878781931830d8d5261be2665c3a20b35a200f84feb46"));
   // Keep the reviewed style download and both earlier safe instruction sets verifiable.
   assert.ok(section.includes("41996eb1cf13abae26b44f9acf31f7a0c7f2b3515cd6174c779bb3b1f420623e"));
   assert.ok(section.includes("65ddee284e38f966c2bf19746b313493d56e8baac0fee713bd19bce9b7d6dad5"));

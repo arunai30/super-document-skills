@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders a slide deck in headless Chrome and lists layout and wording problems, slide by slide.
-// Usage: node check.mjs deck.html
+// Usage: node check.mjs deck.html [--for-sharing]
 // Saves a 1280px screenshot of every slide in a fresh _check-* folder next to the deck.
 // Needs Node 22+ and Google Chrome or Chromium (set CHROME_PATH if it isn't found). No npm packages.
 import { spawn } from "node:child_process";
@@ -9,8 +9,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const file = process.argv[2];
-if (!file || !existsSync(file) || !statSync(file).isFile()) {
-  console.error("Usage: node check.mjs deck.html");
+const forSharing = process.argv[3] === "--for-sharing";
+if (process.argv.length > (forSharing ? 4 : 3) || !file || !existsSync(file) || !statSync(file).isFile()) {
+  console.error("Usage: node check.mjs deck.html [--for-sharing]");
   process.exit(2);
 }
 
@@ -178,7 +179,7 @@ async function loadStaticDeck() {
 async function inspectWidth(width) {
   await page("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
   await wait(700);
-  return evaluate(inspect, { width });
+  return evaluate(inspect, { width, checkLabels: forSharing && width === 1280 });
 }
 async function evaluate(fn, arg) {
   const { result, exceptionDetails } = await page("Runtime.evaluate", {
@@ -189,7 +190,7 @@ async function evaluate(fn, arg) {
 }
 
 // Runs inside the page. Returns the problems found on each slide at this width.
-function inspect({ width }) {
+function inspect({ width, checkLabels }) {
   const NOTE = /\bTBD\b|\bTBC\b|\bTK\b|placeholder|replace with|swap in|lorem ipsum|:\s*open\b|\b(still|remains?) open\b|\bto (be )?confirm(ed)?\b|\bneeds? confirm|\bnot (yet )?(set|known|decided|agreed|assigned)\b|\bunspecified\b|\bunconfirmed\b|\bstill missing\b|\bto be (agreed|decided|set|determined)\b|\bremains? to be\b|\b(in|from) (the|these|our|supplied|your) notes\b|\bthe notes (don.t|do not|say)\b|\bfor my manager\b|\bsupplied\b|\bnote to self\b|\bplease confirm\b|(^|[.:;]\s*)confirm\b|\bneeds? (customer |further |more )?(validation|validating|assessment|review|modell?ing|engineering rates|rates)\b|\bassign (review )?owners?\b/i;
   const slides = [...document.querySelectorAll("section.share-slide")];
   const out = { slides: slides.length, scripts: document.querySelectorAll("script").length, pageScroll: false, problems: [] };
@@ -203,6 +204,19 @@ function inspect({ width }) {
   if (width >= 1000 && mains.length !== 1) out.problems.push({ slide: 0, text: `the deck has ${mains.length} main elements; keep exactly one main.share-presentation` });
   const main = document.querySelector("main.share-presentation");
   if (width >= 1000 && main && ![...main.classList].some((c) => c.startsWith("style-"))) out.problems.push({ slide: 0, text: "main has no style class; add style-default or another preset" });
+  if (checkLabels) {
+    const counts = new Map();
+    for (const element of document.querySelectorAll("[id]")) {
+      counts.set(element.id, (counts.get(element.id) ?? 0) + 1);
+    }
+    slides.forEach((slide, i) => {
+      const id = slide.getAttribute("aria-labelledby")?.trim();
+      const heading = id && document.getElementById(id);
+      if (!heading || !slide.contains(heading) || !heading.matches("h1,h2,h3,h4,h5,h6") || counts.get(id) !== 1) {
+        add(i, "set aria-labelledby to the unique ID of a heading inside this slide before sharing");
+      }
+    });
+  }
   const wordSet = (t) => new Set(t.toLowerCase().match(/[a-z0-9$%]+/g) || []);
 
   slides.forEach((slide, i) => {
@@ -376,6 +390,7 @@ function inspect({ width }) {
 }
 
 const problems = [];
+if (forSharing) console.log("Checking slide labels for sharing. The server validates the sanitized deck separately.");
 await loadStaticDeck().catch(unavailable);
 const desk = await inspectWidth(1280);
 if (!desk.slides) problems.push("no section.share-slide elements found");
