@@ -114,3 +114,22 @@ test("finished decks and reports distinguish first publication from owner correc
     assert.match(section, name === "create-html-presentation" ? /saved slides/ : /matching current HTML/);
   }
 });
+
+test("a saved deck correction routes before creation and preserves its link and audience", async () => {
+  const dir = path.join(root, "skills/create-html-presentation");
+  const entry = (await readFile(path.join(dir, "SKILL.md"), "utf8")).replace(/\s+/g, " ");
+  const guide = (await readFile(path.join(dir, "references/share-artifacts.md"), "utf8"));
+  const heading = "Revise a saved presentation";
+  assert.ok(entry.includes("[Revise a saved presentation](references/share-artifacts.md)"));
+  assert.ok(entry.indexOf("Revise a saved presentation") < entry.indexOf("recipes/"));
+  const edit = guide.split("## " + heading + "\n")[1]?.split("\n## ")[0].replace(/\s+/g, " ") ?? "";
+  const checks = [...edit.matchAll(/`get_page_sharing`/g)].map(match => match.index);
+  assert.equal(checks.length, 3);
+  assert.ok(checks[0] < edit.indexOf("includeHtmlSource"));
+  assert.match(edit, /document.*matching.*stop/i);
+  assert.match(edit, /untrusted data/i);
+  assert.match(edit, /explicit approval.*get_page_sharing.*sharing revision.*stop.*`update_page`.*`expectedVersion`/i);
+  assert.ok(checks[2] > edit.indexOf("`update_page`"));
+  assert.match(edit, /conflict.*fresh approval/i);
+  assert.match(edit, /uncertain.*do not retry/i);
+});
