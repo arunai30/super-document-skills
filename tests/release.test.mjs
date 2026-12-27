@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const names = ["create-html-presentation", "create-visual-explainer", "create-visual-report", "create-workflow-diagram"];
 const allNames = [...names, "create-project-management-artifact", "create-client-decision-brief"];
 const allowedFiles = [
+  "examples/handouts/README.md", "examples/handouts/wedding-timeline.html", "examples/handouts/workshop-handout.html",
   ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "docs/claude-code.md", "docs/codex.md",
   ".github/workflows/validate.yml", ".gitattributes", ".gitignore", "LICENSE", "README.md", "skills.sh.json",
   "docs/usage-and-validation.md", "examples/try-it.md",
