@@ -15,7 +15,7 @@ Bring a brand guide, describe a look or let the agent choose. Edit the HTML loca
 ## Start with the job you need done
 
 - **[Presentation skill](skills/create-html-presentation/SKILL.md)** · Build a deck for a product update, decision, roadmap, talk or lesson. [See the five-slide growth update](https://shareartifacts.dev/presentations/gallery/growth-update).
-- **[Visual report](skills/create-visual-report/SKILL.md)** · Show how signups rose from 100 to 160 while conversion fell. [Compare signups with conversion](https://shareartifacts.dev/guides/spreadsheet-to-html-report).
+- **[Visual report](skills/create-visual-report/SKILL.md)** · Turn a CSV export from a spreadsheet into an HTML report. [Compare signups with conversion](https://shareartifacts.dev/guides/spreadsheet-to-html-report).
 - **[Project management](skills/create-project-management-artifact/SKILL.md)** · Explain why the team needs two more days of testing even as more tasks get done. [Read the weekly status report](https://shareartifacts.dev/guides/weekly-status-report).
 - **[Client decision brief](skills/create-client-decision-brief/SKILL.md)** · Show what each quote leaves out and who would need to own routing. [Compare two estimates](https://shareartifacts.dev/guides/client-decision-brief).
 - **[Visual explainer](skills/create-visual-explainer/SKILL.md)** · Explain why a saved copy still shows the old notice after the original changes. [Follow a cached notice](https://shareartifacts.dev/guides/technical-concept-explainer).
@@ -26,6 +26,41 @@ Bring a brand guide, describe a look or let the agent choose. Edit the HTML loca
 The examples above are fictional. The four guides for reports, project updates, client briefs and explainers include the website’s shared visual report instructions. For the individual skill files, use the skill names above.
 
 [Try a one-slide correction](examples/README.md#check-a-one-slide-edit) in the [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision). Can you spot the stale caption before you ask your agent? No install needed. You can also explore the [checkout workflow diagram](examples/README.md#show-how-a-system-works).
+
+<details>
+<summary>Try a two-row CSV report. Did the signup rate improve?</summary>
+
+Give your agent just this first request.
+
+```text
+Use create-visual-report if available. Make a local HTML
+report from this fictional CSV. Show the counts, a chart
+of signup rates and the change in percentage points.
+Use completed signups divided by eligible visits.
+Don't infer a cause. Do not publish.
+
+period,eligible_visits,completed_signups
+A,1000,100
+B,2000,160
+```
+
+Now try a correction in the same conversation.
+
+```text
+Only B's eligible visit count changed. It should be 1,600.
+Save a new local copy with the corrected data. Update
+the headline, chart and explanation. Keep the original
+file and do not publish.
+```
+
+<details>
+<summary>Check both versions by hand</summary>
+
+- **Original.** Signups rose 60% from 100 to 160. The rate fell by 2 percentage points, from 100 ÷ 1,000 = 10% to 160 ÷ 2,000 = 8%.
+- **Corrected.** B now has 160 ÷ 1,600 = 10%. The rates are equal. The 60% signup increase still holds. Check the headline, chart and caption for any lingering claim that the rate fell.
+
+</details>
+</details>
 
 [![Six styles for the same pricing decision, including forest green with serif titles, a dark keynote, and a coral and sunflower design.](examples/previews/decision-deck-styles.png)](docs/decision-deck-results.md)
 
