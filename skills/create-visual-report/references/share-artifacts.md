@@ -7,6 +7,16 @@ request tokens in chat, or start authorization as a side effect of creating it.
 If publication is requested but unavailable, keep the local artifact and offer
 the maintained setup page: https://shareartifacts.dev/connect.
 
+## Already have a report?
+
+- **First share.** [Get the preparation request](https://shareartifacts.dev/share-html)
+  for your agent. Check that readers can see the result without live filters or scripts.
+  Use only an approved copy. Review the preview, title and audience before approving publication.
+- **Already sent a Share Artifacts link you own?**
+  [Keep the same link when making corrections](https://shareartifacts.dev/guides/update-html-without-changing-link).
+  For a report, provide the matching current HTML to your connected agent.
+  Review the replacement and approve the update separately. A new upload creates a different link.
+
 ## Recipe and requested style
 
 When relevant and available, call `get_recipe` with

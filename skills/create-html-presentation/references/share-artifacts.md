@@ -7,6 +7,16 @@ authorization as a side effect of creating content. If publication is requested
 but unavailable, retain the local deck and offer the maintained setup page:
 https://shareartifacts.dev/connect.
 
+## Already have a deck?
+
+- **First share.** [Get the preparation request](https://shareartifacts.dev/share-html)
+  for your agent. Choose whether readers need a scrolling page or a slide presentation.
+  Use only an approved copy. Review the preview, title and audience before approving publication.
+- **Already sent a Share Artifacts link you own?**
+  [Keep the same link when making corrections](https://shareartifacts.dev/guides/update-html-without-changing-link).
+  For a saved presentation, your connected agent can request the saved slides.
+  Review the replacement and approve the update separately. A new upload creates a different link.
+
 ## Read the presentation recipe
 
 When connected and preparing a share/artifacts deck, call `get_recipe` with

@@ -102,3 +102,15 @@ test("each optional publishing reference works without the repository README", a
     assert.match(guide, /keep the local (draft|file)/i, name);
   }
 });
+
+test("finished decks and reports distinguish first publication from owner corrections", async () => {
+  for (const name of ["create-html-presentation", "create-visual-report"]) {
+    const reference = await readFile(path.join(root, "skills", name, "references/share-artifacts.md"), "utf8");
+    const section = reference.split("## Already have a ")[1]?.split("\n## ")[0] ?? "";
+    assert.ok(section.includes("](https://shareartifacts.dev/share-html)"), name);
+    assert.ok(section.includes("](https://shareartifacts.dev/guides/update-html-without-changing-link)"), name);
+    assert.match(section, /link you own/);
+    assert.match(section, /approve the update separately/);
+    assert.match(section, name === "create-html-presentation" ? /saved slides/ : /matching current HTML/);
+  }
+});
