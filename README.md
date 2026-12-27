@@ -25,6 +25,8 @@ Bring a brand guide, describe a look or let the agent choose. Edit the HTML loca
 
 The examples above are fictional. The four guides for reports, project updates, client briefs and explainers include the website’s shared visual report instructions. For the individual skill files, use the skill names above.
 
+Adjust a sound check in a [wedding vendor timeline](examples/handouts/README.md#wedding-vendor-timeline) or adapt a [workshop handout](examples/handouts/README.md#workshop-participant-handout) for your next group. Both HTML examples work offline.
+
 [Try a one-slide correction](examples/README.md#check-a-one-slide-edit) in the [onboarding pilot deck](examples/README.md#build-a-story-for-a-decision). Can you spot the stale caption before you ask your agent? No install needed. You can also explore the [checkout workflow diagram](examples/README.md#show-how-a-system-works).
 
 <details>
